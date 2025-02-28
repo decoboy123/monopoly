@@ -1,21 +1,45 @@
-// Monopoly.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+
 
 #include <iostream>
+#include <string>
+using namespace std;
 
 int main()
-{jehduhjhughj
-    std::cout << "Hello World! Test. Even more words\n";
-    esggee4w
-}gghhhggg
+{
+	int players; 
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+	cout << "************************MONOPOLY**********************************" << '\n';
+	cout << "             Welcome! This is our game of Monopoly!               " << '\n';
+	cout << "        Please enter the number of players playing today! (2-4):  " << '\n';
+	cin >> players;
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+	if (players == 2) {
+		std::string p1;
+		std::string p2;
+		cout << "Please enter the name of each player: " << '\n';
+		cin >> p1, p2;
+		cout << "Welcome to Monopoly " << p1 << " and " << p2 << "!" << '\n';
+	}
+	else if (players == 3) {
+		std::string p3;
+		std::string p4;
+		std::string p5;
+		cout << "Please enter the name of each player: " << '\n';
+		cin >> p3, p4, p5;
+		cout << "Welcome to Monopoly " << p3 << ", " << p4 << " and " << p5 << "!" << '\n';
+	}
+	else if (players == 4) {
+		std::string p6;
+		std::string p7;
+		std::string p8;
+		std::string p9;
+		cout << "Please enter the name of each player: " << '\n';
+		cin >> p6, p7, p8, p9;
+		cout << "Welcome to Monopoly " << p6 << ", " << p7 << ", " << p8 << " and " << p9 << "!" << '\n';
+	}
+	else {
+		cout << "NO YOU DELINQUENT! Please try again and enter a number from (2-4): " << '\n';
+	}
+
+}
+
