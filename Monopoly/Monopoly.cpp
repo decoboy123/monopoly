@@ -20,14 +20,16 @@ int main()
 
 	pPlayers = new std::string[players];
 
+	//Incase player enters number not between 2-4
+	while (players <= 1 || players >= 5) {
+		std::cout << "No you imbecile! Try again! Enter a number between (2-4)" << '\n';
+		std::cin >> players;
+	}
+
 	//For loop to make 
 	for (int i = 0; i < players; i++) {
 
-		//Incase player enters number not between 2-4
-		while (players <= 1 || players >= 5){
-			std::cout << "No you imbecile! Try again! Enter a number between (2-4)" << '\n';
-			return 0;
-		} //If player enters correct number program proceeds
+ //If player enters correct number program proceeds
 		
 			std::cout << "Please enter first name of player #" << i + 1 << ": ";
 			std::cin >> pPlayers[i];
