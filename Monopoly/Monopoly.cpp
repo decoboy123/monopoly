@@ -2,30 +2,52 @@
 
 #include <iostream>
 #include <string>
+#include <cmath>
 using namespace std;
 
 int main()
 {
+	//Initialising players and *pPlayers
 	int players; 
 	std::string *pPlayers = NULL;
-
-	cout << "************************MONOPOLY**********************************" << '\n';
-	cout << "             Welcome! This is our game of Monopoly!               " << '\n';
-	cout << "        Please enter the number of players playing today! (2-4):  " << '\n';
-	cin >> players;
+	 
+	//Basic Hello Screen and User interface for player number
+	std::cout << "************************MONOPOLY**********************************" << '\n';
+	std::cout << "             Welcome! This is our game of Monopoly!               " << '\n';
+	std::cout << "        Please enter the number of players playing today! (2-4):  " << '\n';
+	//User input stored in int players
+	std::cin >> players;
 
 	pPlayers = new std::string[players];
 
+	//For loop to make 
 	for (int i = 0; i < players; i++) {
-		std::cout << "Please enter player #" << i + 1 << ": " << '\n';
-		std::cin >> pPlayers[i];
-	}
+
+		//Incase player enters number not between 2-4
+		while (players <= 1 || players >= 5){
+			std::cout << "No you imbecile! Try again! Enter a number between (2-4)" << '\n';
+			return 0;
+		} //If player enters correct number program proceeds
+		
+			std::cout << "Please enter first name of player #" << i + 1 << ": ";
+			std::cin >> pPlayers[i];
+			
+	} //Outout player chosen names and number
 	for (int i = 0; i < players; i++) {
-		cout << "Player " << i + 1 << " is: " << pPlayers[i] << '\n';
+		std::cout << '\n' << "Player " << i + 1 << " is: " << pPlayers[i] << '\n';
 
 		}
 	
+	//Initialise balance for each player
 	double balance = 1500;
+
+	char playerSymbol;
+
+	std::cout << "You each have: " << balance << " units in monopoly money to begin!" << '\n';
+
+	
+
+	
 
 
 }
