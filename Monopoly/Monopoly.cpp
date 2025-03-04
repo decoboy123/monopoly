@@ -45,7 +45,7 @@ int main()
 
 	char playerSymbol;
 
-	std::cout << "You each have: " << balance << " units in monopoly money to begin!" << '\n';
+	std::cout << "You each have: £" << balance << " units in monopoly money to begin!" << '\n';
 
 	
 
