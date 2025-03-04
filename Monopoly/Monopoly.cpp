@@ -12,9 +12,10 @@ int main()
 	std::string *pPlayers = NULL;
 	 
 	//Basic Hello Screen and User interface for player number
-	std::cout << "************************MONOPOLY**********************************" << '\n';
+	std::cout << "***************************MONOPOLY*******************************" << '\n';
 	std::cout << "             Welcome! This is our game of Monopoly!               " << '\n';
 	std::cout << "        Please enter the number of players playing today! (2-4):  " << '\n';
+	std::cout << "******************************************************************" << '\n';
 	//User input stored in int players
 	std::cin >> players;
 
@@ -22,7 +23,7 @@ int main()
 
 	//Incase player enters number not between 2-4
 	while (players <= 1 || players >= 5) {
-		std::cout << "No you imbecile! Try again! Enter a number between (2-4)" << '\n';
+		std::cout << "No! You idiot! Try again! Enter the number of people playing between (2-4)" << '\n';
 		std::cin >> players;
 	}
 
@@ -45,7 +46,7 @@ int main()
 
 	char playerSymbol;
 
-	std::cout << "You each have: £" << balance << " units in monopoly money to begin!" << '\n';
+	std::cout << "You each have: $" << balance << " units in monopoly money to begin!" << '\n';
 
 	
 
