@@ -3,9 +3,6 @@
 #include <iostream>
 #include <string>
 #include <cmath>
-#include <vector>
-#include <cstdlib>
-
 using namespace std;
 
 struct Player {
@@ -31,6 +28,8 @@ int main()
 	//User input stored in int players
 	std::cin >> numPlayers;
 
+    std::cout << '\n';
+
 	//Incase player enters number not between 2-4
 	while (numPlayers <= 1 || numPlayers >= 5) {
 		cout << "No! You idiot! Try again! Enter the number of people playing between (2-4)" << '\n';
@@ -54,7 +53,8 @@ int main()
 
 	char playerSymbol;
 
-	std::cout << "You each have: $" << balance << " units in monopoly money to begin!" << '\n';
+    //Inform users of their starting balances
+	std::cout << '\n' << "You each have: $" << balance << " units in monopoly money to begin!" << '\n';
 
     cout << ("\n");
     cout << ("\n                    STRAND                 FLEET    TRAFALGUR  LIVERP ST.  LEICESTER  COVENTRY    WATER    PICCADILLY                         ");
