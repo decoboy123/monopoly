@@ -24,10 +24,10 @@
     <ClCompile Include="Dice.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Community_Cards.cpp">
+    <ClCompile Include="Community_chest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Chance_cards.cpp">
+    <ClCompile Include="Chance.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -38,10 +38,10 @@
     <ClInclude Include="Dice.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Community_Cards.h">
+    <ClInclude Include="Community_chest.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Chance_cards.h">
+    <ClInclude Include="Chance.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Monopoly.h">

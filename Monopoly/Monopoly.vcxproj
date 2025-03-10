@@ -128,15 +128,15 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Board.cpp" />
-    <ClCompile Include="Chance_cards.cpp" />
-    <ClCompile Include="Community_Cards.cpp" />
+    <ClCompile Include="Chance.cpp" />
+    <ClCompile Include="Community_chest.cpp" />
     <ClCompile Include="Dice.cpp" />
     <ClCompile Include="Monopoly.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h" />
-    <ClInclude Include="Chance_cards.h" />
-    <ClInclude Include="Community_Cards.h" />
+    <ClInclude Include="Chance.h" />
+    <ClInclude Include="Community_chest.h" />
     <ClInclude Include="Dice.h" />
     <ClInclude Include="Monopoly.h" />
   </ItemGroup>

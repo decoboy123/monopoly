@@ -3,6 +3,8 @@
 #include <cmath>
 #include <vector>
 #include <cstdlib>
+#include "chance.h"
+#include "community_chest.h"
 
 using namespace std;
 
@@ -195,6 +197,16 @@ int main()
     std::cout << ("                     ROAD       ROAD                ISLINGTON   STATION                  ROAD                  ROAD         \n                    ") << '\n';
 
 
+
+
+
+	//Function to draw a random chance card
+    srand(time(0)); // Seed random number generator            //implement am if statement when space positions are working to operate this function when chance is landed on
+    drawChanceCard(); // Call the function
+        
+    srand(time(0)); // Seed random number generator
+	drawCommunityChestCard(); // Call the function       //again implement if statement to operate this function when community chest is landed on
+     
     int turn = 0;
     string command;
 
