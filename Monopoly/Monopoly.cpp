@@ -2,7 +2,7 @@
 #include <string>
 #include <cmath>
 #include <vector>
-#include <cstdlib>
+
 #include "chance.h"
 #include "community_chest.h"
 
@@ -28,6 +28,7 @@ int main()
     cout << "             Welcome! This is our game of Monopoly!               " << '\n';
     cout << "        Please enter the number of players playing today! (2-4):  " << '\n';
     cout << "******************************************************************" << '\n';
+    
     //User input stored in int players
     std::cin >> numPlayers;
 
@@ -37,6 +38,8 @@ int main()
     while (numPlayers <= 1 || numPlayers >= 5) {
         cout << "No! You idiot! Try again! Enter the number of people playing between (2-4)" << '\n';
         cin >> numPlayers;
+        cin.clear();
+        cin.ignore(1);  
     }
 
     vector<Player> players(numPlayers);
@@ -63,69 +66,6 @@ int main()
     //Inform users of their starting balances
     std::cout << '\n' << "You each have: $" << balance << " units in monopoly money to begin!" << '\n';
 
-    cout << ("\n");
-    cout << ("\n                    STRAND                 FLEET    TRAFALGUR  LIVERP ST.  LEICESTER  COVENTRY    WATER    PICCADILLY                         ");
-    cout << ("\n                                            ST.   SQUARE        STATION     SQUARE      ST.       WORKS                                       ");
-    cout << ("\n        ________________________________________________________________________________________________________________________              ");
-    cout << ("\n       |          |          |          |          |          |          |          |          |          |          |          |             ");
-    cout << ("\n       |   FREE   |          |  CHANCE  |          |          |          |          |          |          |          |  GO TO   |             ");
-    cout << ("\n       |  PARKING |          |    ?     |          |          |          |          |          |          |          |   JAIL   |             ");
-    cout << ("\n       |          |          |          |          |          |          |          |          |          |          |          |             ");
-    cout << ("\n       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n VINE  |          |                                                                                                  |          | REGENT      ");
-    cout << ("\n ST.   |          |                                                                                                  |          |   ST.       ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|                                                                                                  |__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n MARL  |          |                                                                                                  |          | OXFORD      ");
-    cout << ("\n ST.   |          |                                                                                                  |          |   ST.       ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|                                                                                                  |__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n       |COMMUNITY |                                                                                                  |COMMUNITY |             ");
-    cout << ("\n       |  CHEST   |                                                                                                  |  CHEST   |             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|                                                                                                  |__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n BOW   |          |                                                                                                  |          | BOND        ");
-    cout << ("\n ST.   |          |                                                                                                  |          |  ST.        ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|                                                                                                  |__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n FENCH |          |                                                                                                  |          | KINGS CROSS ");
-    cout << ("\n ST.   |          |                                                                                                  |          |   STATION   ");
-    cout << ("\n STATI |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|                                                                                                  |__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n NORTH |          |                                                                                                  |  CHANCE  |             ");
-    cout << ("\n LAND  |          |                                                                                                  |     ?    |             ");
-    cout << ("\n AVE   |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|                                                                                                  |__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n       |          |                                                                                                  |          | PARK        ");
-    cout << ("\n WHITE |          |                                                                                                  |          | LANE        ");
-    cout << ("\n CHAP  |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|                                                                                                  |__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n ELECT |          |                                                                                                  |          | NATIONAL    ");
-    cout << ("\n COMP  |          |                                                                                                  |          | INSURANCE   ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|                                                                                                  |__________|             ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n PALL  |          |                                                                                                  |          |             ");
-    cout << ("\n MALL  |          |                                                                                                  |          | MAYFAIR     ");
-    cout << ("\n       |          |                                                                                                  |          |             ");
-    cout << ("\n       |__________|__________________________________________________________________________________________________|__________|             ");
-    cout << ("\n       |          |          |          |          |          |          |          |          |          |          | COLLECT  |             ");
-    cout << ("\n       |   JUST   |          |          |  CHANCE  |          |          |  INCOME  |          |COMMUNITY |          |  $2000   |             ");
-    cout << ("\n       | VISITING |          |          |    ?     |          |          |   TAX    |          |  CHEST   |          |  AS YOU  |             ");
-    cout << ("\n       |          |          |          |          |          |          |          |          |          |          | PASS GO  |             ");
-    cout << ("\n       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             ");
-    cout << ("\n                    PENTONVI   EUSTON               THE ANGEL  MARLEBONE               OLD KENT             WHITECHAP                        ");
-    cout << ("\n                     ROAD       ROAD                ISLINGTON   STATION                  ROAD                  ROAD                           ");
-    cout << ("\n                                                                                                                                            ");
-    cout << ("\n                                                                                                                                            ");
 
     //Making every space have it's own personalised property 
     std::string spaces[41] = { "PASS GO!", "WHITECHAPEL ROAD", "COMMUNITY CHEST", "OLD KENT ROAD", "INCOME TAX", "MARLEBONE STATION", "THE ANGEL ISLINGTON", "CHANCE", "EUSTON ROAD",
@@ -134,67 +74,70 @@ int main()
                                "LEICESTER SQUARE", "COVENTRY STREET", "WATER WORKS", "PICCADILLY", "GO TO JAIL", "REGENT STREET", "OXFORD STREET", "COMMUNITY CHEST", "BOND STREET",
                                "KINGS CROSS STATION", "CHANCE", "PARK LANE", "NATIONAL INSURANCE", "MAYFAIR" };
 
-    std::cout << ("\n");
-    std::cout << ("                    STRAND                 FLEET    TRAFALGUR  LIVERP ST.  LEICESTER  COVENTRY    WATER    PICCADILLY                         ") << '\n';
-    std::cout << ("                                            ST.   SQUARE        STATION     SQUARE      ST.       WORKS                                       ") << '\n';
-    std::cout << ("        ________________________________________________________________________________________________________________________              ") << '\n';
-    std::cout << ("       |          |          |          |          |          |          |          |          |          |          |          |             ") << '\n';
-    std::cout << ("       |   FREE   |          |  CHANCE  |          |          |          |          |          |          |          |  GO TO   |             ") << '\n';
-    std::cout << ("       |  PARKING |          |    ?     |          |          |          |          |          |          |          |   JAIL   |             ") << '\n';
-    std::cout << ("       |          |          |          |          |          |          |          |          |          |          |          |             ") << '\n';
-    std::cout << ("       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << (" VINE  |          |                                                                                                  |          | REGENT      ") << '\n';
-    std::cout << (" ST.   |          |                                                                                                  |          |   ST.       ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |__________|                                                                                                  |__________|             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << (" MARL  |          |                                                                                                  |          | OXFORD      ") << '\n';
-    std::cout << (" ST.   |          |                                                                                                  |          |   ST.       ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |__________|                                                                                                  |__________|             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |COMMUNITY |                                                                                                  |COMMUNITY |             ") << '\n';
-    std::cout << ("       |  CHEST   |                                                                                                  |  CHEST   |             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |__________|                                                                                                  |__________|             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << (" BOW   |          |                                                                                                  |          | BOND        ") << '\n';
-    std::cout << (" ST.   |          |       __________   ________   _________   ________   ________   ________                         |          |  ST.        ") << '\n';
-    std::cout << ("       |          |      |    |     | |        | |         | |        | |        | |        | |        |        |    |          |             ") << '\n';
-    std::cout << ("       |__________|      |    |     | |        | |         | |        | |        | |        | |        |        |    |__________|             ") << '\n';
-    std::cout << ("       |          |      |    |     | |        | |         | |        | |        | |        | |        |        |    |          |             ") << '\n';
-    std::cout << (" FENCH |          |      |    |     | |        | |         | |        | |________| |        | |        |________|    |          | KINGS CROSS ") << '\n';
-    std::cout << (" ST.   |          |      |    |     | |        | |         | |        | |          |        | |                 |    |          |   STATION   ") << '\n';
-    std::cout << (" STATI |          |      |          | |        | |         | |        | |          |        | |                 |    |          |             ") << '\n';
-    std::cout << ("       |__________|      |          | |        | |         | |        | |          |        | |                 |    |__________|             ") << '\n';
-    std::cout << ("       |          |      |          | |        | |         | |        | |          |        | |                 |    |          |             ") << '\n';
-    std::cout << (" NORTH |          |      |          | |________| |         | |________| |          |________| |________ ________|    |  CHANCE  |             ") << '\n';
-    std::cout << (" LAND  |          |                                                                                                  |     ?    |             ") << '\n';
-    std::cout << (" AVE   |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |__________|                                                                                                  |__________|             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          | PARK        ") << '\n';
-    std::cout << (" WHITE |          |                                                                                                  |          | LANE        ") << '\n';
-    std::cout << (" HALL  |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |__________|                                                                                                  |__________|             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << (" ELECT |          |                                                                                                  |          | NATIONAL    ") << '\n';
-    std::cout << (" COMP  |          |                                                                                                  |          | INSURANCE   ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |__________|                                                                                                  |__________|             ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << (" PALL  |          |                                                                                                  |          |             ") << '\n';
-    std::cout << (" MALL  |          |                                                                                                  |          | MAYFAIR     ") << '\n';
-    std::cout << ("       |          |                                                                                                  |          |             ") << '\n';
-    std::cout << ("       |__________|__________________________________________________________________________________________________|__________|             ") << '\n';
-    std::cout << ("       |          |          |          |          |          |          |          |          |          |          | COLLECT  |             ") << '\n';
-    std::cout << ("       |   JUST   |          |          |  CHANCE  |          |          |  INCOME  |          |COMMUNITY |          |  $2000   |             ") << '\n';
-    std::cout << ("       | VISITING |          |          |    ?     |          |          |   TAX    |          |  CHEST   |          | AS YOU   |             ") << '\n';
-    std::cout << ("       |          |          |          |          |          |          |          |          |          |          | PASS GO  |             ") << '\n';
-    std::cout << ("       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             ") << '\n';
-    std::cout << ("                    PENTONVI   EUSTON               THE ANGEL  MARLEBONE               OLD KENT             WHITECHAP                        ") << '\n';
-    std::cout << ("                     ROAD       ROAD                ISLINGTON   STATION                  ROAD                  ROAD         \n                    ") << '\n';
+    //Initialising different spots to put on board for player to jump between
+    char pSpot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' '};
+
+    std::cout << "\n";
+    std::cout << "                    STRAND       CHANCE    FLEET    TRAFALGUR  LIVERP ST.  LEICESTER  COVENTRY    WATER    PICCADILLY             GO TO       " << '\n';
+    std::cout << "  FREE                             ?        ST.   SQUARE        STATION     SQUARE      ST.       WORKS                           JAIL        " << '\n';
+    std::cout << "PARKING ________________________________________________________________________________________________________________________              " << '\n';
+    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |             " << '\n';
+    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |             " << '\n';
+    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |             " << '\n';
+    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |             " << '\n';
+    std::cout << "       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << " VINE  |          |                                                                                                  |          | REGENT      " << '\n';
+    std::cout << " ST.   |          |                                                                                                  |          |   ST.       " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << " MARL  |          |                                                                                                  |          | OXFORD      " << '\n';
+    std::cout << " ST.   |          |                                                                                                  |          |   ST.       " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << " COMNTY|          |                                                                                                  |          | COMMUNITY   " << '\n';
+    std::cout << " CHEST |          |                                                                                                  |          |   CHEST     " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << " BOW   |          |                                                                                                  |          | BOND        " << '\n';
+    std::cout << " ST.   |          |       __________   ________   _________   ________   ________   ________                         |          |  ST.        " << '\n';
+    std::cout << "       |          |      |    |     | |        | |         | |        | |        | |        | |        |        |    |          |             " << '\n';
+    std::cout << "       |__________|      |    |     | |        | |         | |        | |        | |        | |        |        |    |__________|             " << '\n';
+    std::cout << "       |          |      |    |     | |        | |         | |        | |        | |        | |        |        |    |          |             " << '\n';
+    std::cout << " FENCH |          |      |    |     | |        | |         | |        | |________| |        | |        |________|    |          | KINGS CROSS " << '\n';
+    std::cout << " ST.   |          |      |    |     | |        | |         | |        | |          |        | |                 |    |          |   STATION   " << '\n';
+    std::cout << " STATI |          |      |          | |        | |         | |        | |          |        | |                 |    |          |             " << '\n';
+    std::cout << "       |__________|      |          | |        | |         | |        | |          |        | |                 |    |__________|             " << '\n';
+    std::cout << "       |          |      |          | |        | |         | |        | |          |        | |                 |    |          |             " << '\n';
+    std::cout << " NORTH |          |      |          | |________| |         | |________| |          |________| |________ ________|    |          |    CHANCE   " << '\n';
+    std::cout << " LAND  |          |                                                                                                  |          |      ?      " << '\n';
+    std::cout << " AVE   |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |          |                                                                                                  |          | PARK        " << '\n';
+    std::cout << " WHITE |          |                                                                                                  |          | LANE        " << '\n';
+    std::cout << " HALL  |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << " ELECT |          |                                                                                                  |          | NATIONAL    " << '\n';
+    std::cout << " COMP  |          |                                                                                                  |          | INSURANCE   " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << " PALL  |          |                                                                                                  |          |             " << '\n';
+    std::cout << " MALL  |          |                                                                                                  |          | MAYFAIR     " << '\n';
+    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |__________|__________________________________________________________________________________________________|__________|             " << '\n';
+    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |  COLLECT    " << '\n';
+    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |  $2000      " << '\n';
+    std::cout << "       |          |          |          |          |          |          |          |          |          |          |  "<<pSpot[0] << "       |  AS YOU     " << '\n';
+    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |  PASS GO    " << '\n';
+    std::cout << "       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             " << '\n';
+    std::cout << " JUST               PENTONVI   EUSTON     CHANCE    THE ANGEL  MARLEBONE    INCOME     OLD KENT COMMUNTIY    WHITECHAP                        " << '\n';
+    std::cout << " VISITING            ROAD       ROAD         ?      ISLINGTON   STATION       TAX        ROAD      CHEST       ROAD         \n                    " << '\n';
 
 
 

@@ -132,6 +132,7 @@
     <ClCompile Include="Community_chest.cpp" />
     <ClCompile Include="Dice.cpp" />
     <ClCompile Include="Monopoly.cpp" />
+    <ClCompile Include="Rules.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h" />
@@ -139,6 +140,7 @@
     <ClInclude Include="Community_chest.h" />
     <ClInclude Include="Dice.h" />
     <ClInclude Include="Monopoly.h" />
+    <ClInclude Include="Rules.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
