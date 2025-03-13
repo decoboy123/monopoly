@@ -74,67 +74,72 @@ int main()
                                "LEICESTER SQUARE", "COVENTRY STREET", "WATER WORKS", "PICCADILLY", "GO TO JAIL", "REGENT STREET", "OXFORD STREET", "COMMUNITY CHEST", "BOND STREET",
                                "KINGS CROSS STATION", "CHANCE", "PARK LANE", "NATIONAL INSURANCE", "MAYFAIR" };
 
-    //Initialising different spots to put on board for player to jump between
-    char pSpot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' '};
+    //Initialising different spots to put on board for each player to jump between
+    char p1Spot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' '};
+    char p2Spot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
+    char p3Spot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
+    char p4Spot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
+
+    //Board created and each spot given its own identidying array spot for each player
 
     std::cout << "\n";
     std::cout << "                    STRAND       CHANCE    FLEET    TRAFALGUR  LIVERP ST.  LEICESTER  COVENTRY    WATER    PICCADILLY             GO TO       " << '\n';
     std::cout << "  FREE                             ?        ST.   SQUARE        STATION     SQUARE      ST.       WORKS                           JAIL        " << '\n';
     std::cout << "PARKING ________________________________________________________________________________________________________________________              " << '\n';
-    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |             " << '\n';
-    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |             " << '\n';
-    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |             " << '\n';
-    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[20] << "     |     " << p1Spot[21] << "    |    " << p1Spot[22] << "     |    " << p1Spot[23] << "     |    " << p1Spot[24] << "     |    " << p1Spot[25] << "     |    " << p1Spot[26] << "     |    " << p1Spot[27] << "     |    " << p1Spot[28] << "     |   " << p1Spot[29] << "      |    " << p1Spot[30] << "     |             " << '\n';
+    std::cout << "       |    " << p2Spot[20] << "     |     " << p2Spot[21] << "    |    " << p2Spot[22] << "     |    " << p2Spot[23] << "     |    " << p2Spot[24] << "     |    " << p2Spot[25] << "     |    " << p2Spot[26] << "     |    " << p2Spot[27] << "     |    " << p2Spot[28] << "     |   " << p2Spot[29] << "      |    " << p2Spot[30] << "     |             " << '\n';
+    std::cout << "       |    " << p3Spot[20] << "     |     " << p3Spot[21] << "    |    " << p3Spot[22] << "     |    " << p3Spot[23] << "     |    " << p3Spot[24] << "     |    " << p3Spot[25] << "     |    " << p3Spot[26] << "     |    " << p3Spot[27] << "     |    " << p3Spot[28] << "     |   " << p3Spot[29] << "      |    " << p3Spot[30] << "     |             " << '\n';
+    std::cout << "       |    " << p4Spot[20] << "     |     " << p4Spot[21] << "    |    " << p4Spot[22] << "     |    " << p4Spot[23] << "     |    " << p4Spot[24] << "     |    " << p4Spot[25] << "     |    " << p4Spot[26] << "     |    " << p4Spot[27] << "     |    " << p4Spot[28] << "     |   " << p4Spot[29] << "      |    " << p4Spot[30] << "     |             " << '\n';
     std::cout << "       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
-    std::cout << " VINE  |          |                                                                                                  |          | REGENT      " << '\n';
-    std::cout << " ST.   |          |                                                                                                  |          |   ST.       " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[19] << "     |                                                                                                  |    " << p1Spot[31] << "     |             " << '\n';
+    std::cout << " VINE  |    " << p2Spot[19] << "     |                                                                                                  |    " << p2Spot[31] << "     | REGENT      " << '\n';
+    std::cout << " ST.   |    " << p3Spot[19] << "     |                                                                                                  |    " << p3Spot[31] << "     |   ST.       " << '\n';
+    std::cout << "       |    " << p4Spot[19] << "     |                                                                                                  |    " << p4Spot[31] << "     |             " << '\n';
     std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
-    std::cout << " MARL  |          |                                                                                                  |          | OXFORD      " << '\n';
-    std::cout << " ST.   |          |                                                                                                  |          |   ST.       " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[18] << "     |                                                                                                  |    " << p1Spot[32] << "     |             " << '\n';
+    std::cout << " MARL  |    " << p2Spot[18] << "     |                                                                                                  |    " << p2Spot[32] << "     | OXFORD      " << '\n';
+    std::cout << " ST.   |    " << p3Spot[18] << "     |                                                                                                  |    " << p3Spot[32] << "     |   ST.       " << '\n';
+    std::cout << "       |    " << p4Spot[18] << "     |                                                                                                  |    " << p4Spot[32] << "     |             " << '\n';
     std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
-    std::cout << " COMNTY|          |                                                                                                  |          | COMMUNITY   " << '\n';
-    std::cout << " CHEST |          |                                                                                                  |          |   CHEST     " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[17] << "     |                                                                                                  |    " << p1Spot[33] << "     |             " << '\n';
+    std::cout << " COMNTY|    " << p2Spot[17] << "     |                                                                                                  |    " << p2Spot[33] << "     | COMMUNITY   " << '\n';
+    std::cout << " CHEST |    " << p3Spot[17] << "     |                                                                                                  |    " << p3Spot[33] << "     |   CHEST     " << '\n';
+    std::cout << "       |    " << p4Spot[17] << "     |                                                                                                  |    " << p4Spot[33] << "     |             " << '\n';
     std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
-    std::cout << " BOW   |          |                                                                                                  |          | BOND        " << '\n';
-    std::cout << " ST.   |          |       __________   ________   _________   ________   ________   ________                         |          |  ST.        " << '\n';
-    std::cout << "       |          |      |    |     | |        | |         | |        | |        | |        | |        |        |    |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[16] << "     |                                                                                                  |    " << p1Spot[34] << "     |             " << '\n';
+    std::cout << " BOW   |    " << p2Spot[16] << "     |                                                                                                  |    " << p2Spot[34] << "     | BOND        " << '\n';
+    std::cout << " ST.   |    " << p3Spot[16] << "     |       __________   ________   _________   ________   ________   ________                         |    " << p3Spot[34] << "     |  ST.        " << '\n';
+    std::cout << "       |    " << p4Spot[16] << "     |      |    |     | |        | |         | |        | |        | |        | |        |        |    |    " << p4Spot[34] << "     |             " << '\n';
     std::cout << "       |__________|      |    |     | |        | |         | |        | |        | |        | |        |        |    |__________|             " << '\n';
-    std::cout << "       |          |      |    |     | |        | |         | |        | |        | |        | |        |        |    |          |             " << '\n';
-    std::cout << " FENCH |          |      |    |     | |        | |         | |        | |________| |        | |        |________|    |          | KINGS CROSS " << '\n';
-    std::cout << " ST.   |          |      |    |     | |        | |         | |        | |          |        | |                 |    |          |   STATION   " << '\n';
-    std::cout << " STATI |          |      |          | |        | |         | |        | |          |        | |                 |    |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[15] << "     |      |    |     | |        | |         | |        | |        | |        | |        |        |    |    " << p1Spot[35] << "     |             " << '\n';
+    std::cout << " FENCH |    " << p2Spot[15] << "     |      |    |     | |        | |         | |        | |________| |        | |        |________|    |    " << p2Spot[35] << "     | KINGS CROSS " << '\n';
+    std::cout << " ST.   |    " << p3Spot[15] << "     |      |    |     | |        | |         | |        | |          |        | |                 |    |    " << p3Spot[35] << "     |   STATION   " << '\n';
+    std::cout << " STATI |    " << p4Spot[15] << "     |      |          | |        | |         | |        | |          |        | |                 |    |    " << p4Spot[35] << "     |             " << '\n';
     std::cout << "       |__________|      |          | |        | |         | |        | |          |        | |                 |    |__________|             " << '\n';
-    std::cout << "       |          |      |          | |        | |         | |        | |          |        | |                 |    |          |             " << '\n';
-    std::cout << " NORTH |          |      |          | |________| |         | |________| |          |________| |________ ________|    |          |    CHANCE   " << '\n';
-    std::cout << " LAND  |          |                                                                                                  |          |      ?      " << '\n';
-    std::cout << " AVE   |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[14] << "     |      |          | |        | |         | |        | |          |        | |                 |    |    " << p1Spot[36] << "     |             " << '\n';
+    std::cout << " NORTH |    " << p2Spot[14] << "     |      |          | |________| |         | |________| |          |________| |________ ________|    |    " << p2Spot[36] << "     |  CHANCE     " << '\n';
+    std::cout << " LAND  |    " << p3Spot[14] << "     |                                                                                                  |    " << p3Spot[36] << "     |    ?        " << '\n';
+    std::cout << " AVE   |    " << p4Spot[14] << "     |                                                                                                  |    " << p4Spot[36] << "     |             " << '\n';
     std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
-    std::cout << "       |          |                                                                                                  |          | PARK        " << '\n';
-    std::cout << " WHITE |          |                                                                                                  |          | LANE        " << '\n';
-    std::cout << " HALL  |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[13] << "     |                                                                                                  |    " << p1Spot[37] << "     |             " << '\n';
+    std::cout << "       |    " << p2Spot[13] << "     |                                                                                                  |    " << p2Spot[37] << "     | PARK        " << '\n';
+    std::cout << " WHITE |    " << p3Spot[13] << "     |                                                                                                  |    " << p3Spot[37] << "     | LANE        " << '\n';
+    std::cout << " HALL  |    " << p4Spot[13] << "     |                                                                                                  |    " << p4Spot[37] << "     |             " << '\n';
     std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
-    std::cout << " ELECT |          |                                                                                                  |          | NATIONAL    " << '\n';
-    std::cout << " COMP  |          |                                                                                                  |          | INSURANCE   " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[12] << "     |                                                                                                  |    " << p1Spot[38] << "     |             " << '\n';
+    std::cout << " ELECT |    " << p2Spot[12] << "     |                                                                                                  |    " << p2Spot[38] << "     | NATIONAL    " << '\n';
+    std::cout << " COMP  |    " << p3Spot[12] << "     |                                                                                                  |    " << p3Spot[38] << "     | INSURANCE   " << '\n';
+    std::cout << "       |    " << p4Spot[12] << "     |                                                                                                  |    " << p4Spot[38] << "     |             " << '\n';
     std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
-    std::cout << " PALL  |          |                                                                                                  |          |             " << '\n';
-    std::cout << " MALL  |          |                                                                                                  |          | MAYFAIR     " << '\n';
-    std::cout << "       |          |                                                                                                  |          |             " << '\n';
+    std::cout << "       |    " << p1Spot[11] << "     |                                                                                                  |    " << p1Spot[39] << "     |             " << '\n';
+    std::cout << " PALL  |    " << p2Spot[11] << "     |                                                                                                  |    " << p2Spot[39] << "     |             " << '\n';
+    std::cout << " MALL  |    " << p3Spot[11] << "     |                                                                                                  |    " << p3Spot[39] << "     | MAYFAIR     " << '\n';
+    std::cout << "       |    " << p4Spot[11] << "     |                                                                                                  |    " << p4Spot[39] << "     |             " << '\n';
     std::cout << "       |__________|__________________________________________________________________________________________________|__________|             " << '\n';
-    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |  COLLECT    " << '\n';
-    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |  $2000      " << '\n';
-    std::cout << "       |          |          |          |          |          |          |          |          |          |          |  "<<pSpot[0] << "       |  AS YOU     " << '\n';
-    std::cout << "       |          |          |          |          |          |          |          |          |          |          |          |  PASS GO    " << '\n';
+    std::cout << "       |    " << p1Spot[10] << p1Spot[40] << "    |     " << p1Spot[9] << "    |    " << p1Spot[8] << "     |    " << p1Spot[7] << "     |    " << p1Spot[6] << "     |    " << p1Spot[5] << "     |    " << p1Spot[4] << "     |    " << p1Spot[3] << "     |    " << p1Spot[2] << "     |   " << p1Spot[1] << "      |    " << p1Spot[0] << "     |  COLLECT    " << '\n';
+    std::cout << "       |    " << p2Spot[10] << p2Spot[40] << "    |     " << p2Spot[9] << "    |    " << p2Spot[8] << "     |    " << p2Spot[7] << "     |    " << p2Spot[6] << "     |    " << p2Spot[5] << "     |    " << p2Spot[4] << "     |    " << p2Spot[3] << "     |    " << p2Spot[2] << "     |   " << p2Spot[1] << "      |    " << p2Spot[0] << "     |  $2000      " << '\n';
+    std::cout << "       |    " << p3Spot[10] << p3Spot[40] << "    |     " << p3Spot[9] << "    |    " << p3Spot[8] << "     |    " << p3Spot[7] << "     |    " << p3Spot[6] << "     |    " << p3Spot[5] << "     |    " << p3Spot[4] << "     |    " << p3Spot[3] << "     |    " << p3Spot[2] << "     |   " << p3Spot[1] << "      |    " << p3Spot[0] << "     |  AS YOU     " << '\n';
+    std::cout << "       |    " << p4Spot[10] << p4Spot[40] << "    |     " << p4Spot[9] << "    |    " << p4Spot[8] << "     |    " << p4Spot[7] << "     |    " << p4Spot[6] << "     |    " << p4Spot[5] << "     |    " << p4Spot[4] << "     |    " << p4Spot[3] << "     |    " << p4Spot[2] << "     |   " << p4Spot[1] << "      |    " << p4Spot[0] << "     |  PASS GO    " << '\n';
     std::cout << "       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             " << '\n';
     std::cout << " JUST               PENTONVI   EUSTON     CHANCE    THE ANGEL  MARLEBONE    INCOME     OLD KENT COMMUNTIY    WHITECHAP                        " << '\n';
     std::cout << " VISITING            ROAD       ROAD         ?      ISLINGTON   STATION       TAX        ROAD      CHEST       ROAD         \n                    " << '\n';
@@ -157,7 +162,7 @@ int main()
         cout << players[turn].name << "'s turn. Type 'roll' to roll the dice or 'exit' to quit: \n";
         cin >> command;
 
-        if (command == "roll") {
+        if (command == "roll"|| command == "ROLL") {
             // Properly store the dice roll values
             pair<int, int> diceRoll = rollDice();
             int die1 = diceRoll.first;
@@ -170,7 +175,7 @@ int main()
             // Switch to next player
             turn = (turn + 1) % numPlayers;
         }
-        else if (command == "exit") {
+        else if (command == "exit" || command =="EXIT") {
             cout << "Game Over! Here are the roll histories:\n";
             for (const auto& player : players) {
                 cout << player.name << "'s rolls: ";
