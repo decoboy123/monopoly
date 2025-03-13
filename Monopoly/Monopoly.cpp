@@ -57,6 +57,15 @@ int main()
 
     std::cout << '\n';
 
+    //adding icons for each player
+    char player1Icon = 'X';
+    char player2Icon = 'O';
+    char player3Icon = '[]';
+    char player4Icon = '<>';
+
+    //Initalise a way to end the game
+    bool running = true;
+
 
     //Initialise balance for each player
     double balance = 1500;
