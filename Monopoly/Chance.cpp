@@ -1,19 +1,42 @@
 #include "Chance.h"
 
-void drawChanceCard() {
-    const char* chanceCards[] = {
-        "Advance to Go (Collect $200)",
-        "Bank pays you dividend of $50",
-        "Go back 3 spaces",
-        "Go directly to Jail – Do not pass Go, do not collect $200",
-        "Pay poor tax of $15",
-        "Take a trip to Reading Railroad",                                          //to be changed
-        "You have been elected Chairman of the Board – Pay each player $50",    
-        "Your building loan matures – Collect $150"
-    };
-    
-    int numCards = sizeof(chanceCards) / sizeof(chanceCards[0]);
-    int randomIndex = rand() % numCards;
+using namespace std;
 
-    std::cout << "Chance Card: " << chanceCards[randomIndex] << "\n";
-}
+void drawChanceCard() {
+
+    int event = rand() % 8; //chooses random event from 1-12, can change the 12 if more or less switches made
+    switch (event) {
+    case 0:
+        cout << "Chance card : Advance to Go (Collect $200)" << '\n';
+        //code to express change
+        break;
+    case 1:
+        cout << "Chance card : Bank pays you dividend of $50" << '\n';
+        //code to express change
+        break;
+    case 2:
+        cout << "Chance card : Go back 3 spaces" << '\n';
+        //code to express change
+        break;
+    case 3:
+        cout << "Chance card : Go directly to Jail – Do not pass Go, do not collect $200" << '\n';
+        //code to express change
+        break;
+    case 4:
+        cout << "Chance card : Pay poor tax of $15" << '\n';
+        //code to express change
+        break;
+    case 5:
+        cout << "Chance card : Take a trip to Marlebone Station" << '\n';  
+        //code to express change
+        break;
+    case 6:
+        cout << "Chance card : You have been elected Chairman of the Board – Pay each player $50" << '\n';
+        //code to express change
+        break;
+    case 7:
+        cout << "Chance card : Your building loan matures – Collect $150" << '\n';
+        //code to express change
+        break;
+    }
+} 

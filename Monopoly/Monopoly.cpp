@@ -3,6 +3,7 @@
 #include <cmath>
 #include <vector>
 
+
 #include "chance.h"
 #include "community_chest.h"
 
@@ -36,7 +37,7 @@ int main()
 
     //Incase player enters number not between 2-4
     while (numPlayers <= 1 || numPlayers >= 5) {
-        cout << "No! You idiot! Try again! Enter the number of people playing between (2-4)" << '\n';
+        cout << "No you didn't enter an appropriate input! Try again! Enter the number of people playing between (2-4)" << '\n';
         cin >> numPlayers;
         cin.clear();
         cin.ignore(1);  
@@ -60,20 +61,20 @@ int main()
     //adding icons for each player
     char player1Icon = 'X';
     char player2Icon = 'O';
-    char player3Icon = '[]';
-    char player4Icon = '<>';
+    char player3Icon = '[';
+    char player4Icon = '<';
 
     //Initalise a way to end the game
     bool running = true;
 
 
     //Initialise balance for each player
-    double balance = 1500;
+    double balance[] = { '1500', '1500', '1500', '1500' };
 
-    char playerSymbol;
+   
 
     //Inform users of their starting balances
-    std::cout << '\n' << "You each have: $" << balance << " units in monopoly money to begin!" << '\n';
+    std::cout << '\n' << "You each have: $1500 units in monopoly money to begin!" << '\n';
 
 
     //Making every space have it's own personalised property 

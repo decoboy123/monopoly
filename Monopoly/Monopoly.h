@@ -1,5 +1,12 @@
-#pragma once
-class Monopoly
-{
+#ifndef MONOPOLY_H
+#define MONOPOLY_H
 
-};
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+int main(); 
+
+char player1Icon = 'X';
+
+#endif 
