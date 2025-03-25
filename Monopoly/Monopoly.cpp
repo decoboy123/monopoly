@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <algorithm>
+
 #include "chance.h"
 #include "community_chest.h"
 #include "GameStart.h"
@@ -16,61 +17,8 @@ pair<int, int> rollDice() {
     return make_pair(rand() % 6 + 1, rand() % 6 + 1);
 }
 
-int main()
-{
-    // Welcome message and get number of players
-    welcomeMessage();
-    int numPlayers = getNumberOfPlayers();
-    vector<Player> players = getPlayerNames(numPlayers);
-
-    // Option to display game rules
-    char showRules;
-    cout << "Would you like to see the game rules? (y/n): ";
-    cin >> showRules;
-    if (showRules == 'y' || showRules == 'Y') {
-        displayGameRules();
-    }
-
-
-    // Determine the order of play
-    determinePlayerOrder(players);
-
-
-
-
-    std::cout << '\n';
-
-    //adding icons for each player
-    char player1Icon = 'X';
-    char player2Icon = 'O';
-    char player3Icon = '[';
-    char player4Icon = '<';
-
-    //Initalise a way to end the game
-    bool running = true;
-
-
-    //Initialise balance for each player
-    double balance[] = { '1500', '1500', '1500', '1500' };
-
-   
-
-    //Inform users of their starting balances
-    std::cout << '\n' << "You each have: $1500 units in monopoly money to begin!" << '\n';
-
-
-    //Making every space have it's own personalised property 
-    std::string spaces[41] = { "PASS GO!", "WHITECHAPEL ROAD", "COMMUNITY CHEST", "OLD KENT ROAD", "INCOME TAX", "MARLEBONE STATION", "THE ANGEL ISLINGTON", "CHANCE", "EUSTON ROAD",
-                               "PENTONVILLE ROAD","JAIL", "JUST VISITING", "PALL MALL", "ELECTRICAL COMPANY", "WHITEHALL", "NORTH UMBERLAND AVENUE", "FENCHURCH ST STATION",
-                               " BOW STREET", "COMMUNITY CHEST", "MARLBOROUGH STREET", "VINE STREET", "FREE PARKING", "STRAND", "CHANCE", "FLEET STREET", "TRAFALGAR SQUARE","LIVERPOOL ST STATION",
-                               "LEICESTER SQUARE", "COVENTRY STREET", "WATER WORKS", "PICCADILLY", "GO TO JAIL", "REGENT STREET", "OXFORD STREET", "COMMUNITY CHEST", "BOND STREET",
-                               "KINGS CROSS STATION", "CHANCE", "PARK LANE", "NATIONAL INSURANCE", "MAYFAIR" };
-
-    //Initialising different spots to put on board for each player to jump between
-    char p1Spot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' '};
-    char p2Spot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
-    char p3Spot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
-    char p4Spot[41] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
+//function to move game pieces around the board
+void displayBoard(char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]) {
 
     //Board created and each spot given its own identidying array spot for each player
 
@@ -128,17 +76,79 @@ int main()
     std::cout << " MALL  |    " << p3Spot[11] << "     |                                                                                                  |    " << p3Spot[39] << "     | MAYFAIR     " << '\n';
     std::cout << "       |    " << p4Spot[11] << "     |                                                                                                  |    " << p4Spot[39] << "     |             " << '\n';
     std::cout << "       |__________|__________________________________________________________________________________________________|__________|             " << '\n';
-    std::cout << "       |    " << p1Spot[10] << p1Spot[40] << "    |     " << p1Spot[9] << "    |    " << p1Spot[8] << "     |    " << p1Spot[7] << "     |    " << p1Spot[6] << "     |    " << p1Spot[5] << "     |    " << p1Spot[4] << "     |    " << p1Spot[3] << "     |    " << p1Spot[2] << "     |   " << p1Spot[1] << "      |    " << p1Spot[0] << "     |  COLLECT    " << '\n';
-    std::cout << "       |    " << p2Spot[10] << p2Spot[40] << "    |     " << p2Spot[9] << "    |    " << p2Spot[8] << "     |    " << p2Spot[7] << "     |    " << p2Spot[6] << "     |    " << p2Spot[5] << "     |    " << p2Spot[4] << "     |    " << p2Spot[3] << "     |    " << p2Spot[2] << "     |   " << p2Spot[1] << "      |    " << p2Spot[0] << "     |  $2000      " << '\n';
-    std::cout << "       |    " << p3Spot[10] << p3Spot[40] << "    |     " << p3Spot[9] << "    |    " << p3Spot[8] << "     |    " << p3Spot[7] << "     |    " << p3Spot[6] << "     |    " << p3Spot[5] << "     |    " << p3Spot[4] << "     |    " << p3Spot[3] << "     |    " << p3Spot[2] << "     |   " << p3Spot[1] << "      |    " << p3Spot[0] << "     |  AS YOU     " << '\n';
-    std::cout << "       |    " << p4Spot[10] << p4Spot[40] << "    |     " << p4Spot[9] << "    |    " << p4Spot[8] << "     |    " << p4Spot[7] << "     |    " << p4Spot[6] << "     |    " << p4Spot[5] << "     |    " << p4Spot[4] << "     |    " << p4Spot[3] << "     |    " << p4Spot[2] << "     |   " << p4Spot[1] << "      |    " << p4Spot[0] << "     |  PASS GO    " << '\n';
+    std::cout << "       |    " << p1Spot[10]  << "     |     " << p1Spot[9] << "    |    " << p1Spot[8] << "     |    " << p1Spot[7] << "     |    " << p1Spot[6] << "     |    " << p1Spot[5] << "     |    " << p1Spot[4] << "     |    " << p1Spot[3] << "     |    " << p1Spot[2] << "     |   " << p1Spot[1] << "      |    " << p1Spot[0] << "     |  COLLECT    " << '\n';
+    std::cout << "       |    " << p2Spot[10]  << "     |     " << p2Spot[9] << "    |    " << p2Spot[8] << "     |    " << p2Spot[7] << "     |    " << p2Spot[6] << "     |    " << p2Spot[5] << "     |    " << p2Spot[4] << "     |    " << p2Spot[3] << "     |    " << p2Spot[2] << "     |   " << p2Spot[1] << "      |    " << p2Spot[0] << "     |  $2000      " << '\n';
+    std::cout << "       |    " << p3Spot[10]  << "     |     " << p3Spot[9] << "    |    " << p3Spot[8] << "     |    " << p3Spot[7] << "     |    " << p3Spot[6] << "     |    " << p3Spot[5] << "     |    " << p3Spot[4] << "     |    " << p3Spot[3] << "     |    " << p3Spot[2] << "     |   " << p3Spot[1] << "      |    " << p3Spot[0] << "     |  AS YOU     " << '\n';
+    std::cout << "       |    " << p4Spot[10]  << "     |     " << p4Spot[9] << "    |    " << p4Spot[8] << "     |    " << p4Spot[7] << "     |    " << p4Spot[6] << "     |    " << p4Spot[5] << "     |    " << p4Spot[4] << "     |    " << p4Spot[3] << "     |    " << p4Spot[2] << "     |   " << p4Spot[1] << "      |    " << p4Spot[0] << "     |  PASS GO    " << '\n';
     std::cout << "       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             " << '\n';
     std::cout << " JUST               PENTONVI   EUSTON     CHANCE    THE ANGEL  MARLEBONE    INCOME     OLD KENT COMMUNTIY    WHITECHAP                        " << '\n';
     std::cout << " VISITING            ROAD       ROAD         ?      ISLINGTON   STATION       TAX        ROAD      CHEST       ROAD         \n                    " << '\n';
 
+}
+
+void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]) {
+    //reset player's old spot when they move spaces
+    switch (playerIndex) {
+    case 0:p1Spot[players[playerIndex].position] = ' '; break;
+    case 1:p2Spot[players[playerIndex].position] = ' '; break;
+    case 2:p3Spot[players[playerIndex].position] = ' '; break;
+    case 3:p4Spot[players[playerIndex].position] = ' '; break;
+    }
+
+    //update player position on board
+    players[playerIndex].position = (players[playerIndex].position + players[playerIndex].rolls.back()) % 40;
+
+    //New player position
+    switch (playerIndex) {
+    case 0:p1Spot[players[playerIndex].position] = 'X'; break;
+    case 1:p2Spot[players[playerIndex].position] = 'O'; break;
+    case 2:p3Spot[players[playerIndex].position] = '['; break;
+    case 3:p4Spot[players[playerIndex].position] = '<'; break;
+    }
+}
+
+int main()
+{
+    // Welcome message and get number of players
+    welcomeMessage();
+    int numPlayers = getNumberOfPlayers();
+    vector<Player> players = getPlayerNames(numPlayers);
+
+    // Option to display game rules
+    char showRules;
+    cout << "Would you like to see the game rules? (y/n): ";
+    cin >> showRules;
+    if (showRules == 'y' || showRules == 'Y') {
+        displayGameRules();
+    }
+
+    // Determine the order of play
+    determinePlayerOrder(players);
+
+    //Initialising different spots to put on board for each player to jump between
+    char p1Spot[40] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
+    char p2Spot[40] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
+    char p3Spot[40] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
+    char p4Spot[40] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
+
+    std::cout << '\n';
+
+    //Initalise a way to end the game
+    bool running = true;
+
+    //Initialise balance for each player
+    double balance[] = { '1500', '1500', '1500', '1500' };
+
+    //Inform users of their starting balances
+    std::cout << '\n' << "You each have: $1500 units in monopoly money to begin!" << '\n';
 
 
-
+    //Making every space have it's own personalised property 
+    std::string spaces[41] = { "PASS GO!", "WHITECHAPEL ROAD", "COMMUNITY CHEST", "OLD KENT ROAD", "INCOME TAX", "MARLEBONE STATION", "THE ANGEL ISLINGTON", "CHANCE", "EUSTON ROAD",
+                               "PENTONVILLE ROAD","JAIL", "JUST VISITING", "PALL MALL", "ELECTRICAL COMPANY", "WHITEHALL", "NORTH UMBERLAND AVENUE", "FENCHURCH ST STATION",
+                               " BOW STREET", "COMMUNITY CHEST", "MARLBOROUGH STREET", "VINE STREET", "FREE PARKING", "STRAND", "CHANCE", "FLEET STREET", "TRAFALGAR SQUARE","LIVERPOOL ST STATION",
+                               "LEICESTER SQUARE", "COVENTRY STREET", "WATER WORKS", "PICCADILLY", "GO TO JAIL", "REGENT STREET", "OXFORD STREET", "COMMUNITY CHEST", "BOND STREET",
+                               "KINGS CROSS STATION", "CHANCE", "PARK LANE", "NATIONAL INSURANCE", "MAYFAIR" };
 
 	//Function to draw a random chance card
     srand(time(0)); // Seed random number generator            //implement am if statement when space positions are working to operate this function when chance is landed on
@@ -151,10 +161,13 @@ int main()
     string command;
 
     while (true) {
-        cout << players[turn].name << "'s turn. Type 'roll' to roll the dice or 'exit' to quit: \n";
+
+        displayBoard(p1Spot, p2Spot, p3Spot, p4Spot);
+
+        cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice or 'e'/'exit' to quit: \n";
         cin >> command;
 
-        if (command == "roll"|| command == "ROLL") {
+        if (command == "roll"|| command == "ROLL" || command == "r" || command == "R") {
             // Properly store the dice roll values
             pair<int, int> diceRoll = rollDice();
             int die1 = diceRoll.first;
@@ -164,10 +177,12 @@ int main()
             players[turn].rolls.push_back(total);
             cout << "\n" << players[turn].name << " rolled: " << die1 << " + " << die2 << " = " << total << endl;
 
+            movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot);
+
             // Switch to next player
             turn = (turn + 1) % numPlayers;
         }
-        else if (command == "exit" || command =="EXIT") {
+        else if (command == "exit" || command =="EXIT" || command == "e" || command == "E") {
             cout << "Game Over! Here are the roll histories:\n";
             for (const auto& player : players) {
                 cout << player.name << "'s rolls: ";

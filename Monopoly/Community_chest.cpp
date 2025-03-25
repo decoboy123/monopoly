@@ -12,7 +12,7 @@ void drawCommunityChestCard() {
         //code to express change
         break;
     case 1:
-        cout << "Community card : Bank error in your favor – Collect $200" << '\n';
+        cout << "Community card : Bank error in your favor! Collect $200" << '\n';
         //code to express change
         break;
     case 2:

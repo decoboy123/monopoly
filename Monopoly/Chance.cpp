@@ -19,7 +19,7 @@ void drawChanceCard() {
         //code to express change
         break;
     case 3:
-        cout << "Chance card : Go directly to Jail – Do not pass Go, do not collect $200" << '\n';
+        cout << "Chance card : Go directly to Jail! Do not pass Go, do not collect $200" << '\n';
         //code to express change
         break;
     case 4:
@@ -31,11 +31,11 @@ void drawChanceCard() {
         //code to express change
         break;
     case 6:
-        cout << "Chance card : You have been elected Chairman of the Board – Pay each player $50" << '\n';
+        cout << "Chance card : You have been elected Chairman of the Board! Pay each player $50" << '\n';
         //code to express change
         break;
     case 7:
-        cout << "Chance card : Your building loan matures – Collect $150" << '\n';
+        cout << "Chance card : Your building loan matures! Collect $150" << '\n';
         //code to express change
         break;
     }

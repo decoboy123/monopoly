@@ -9,6 +9,7 @@ struct Player {
     std::string name;
     std::vector<int> rolls; // Stores dice roll history
     int initialRoll; // Stores the initial roll to determine order
+    int position;
 };
 
 void welcomeMessage();

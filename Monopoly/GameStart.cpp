@@ -11,7 +11,7 @@ void welcomeMessage() {
 }
 
 int getNumberOfPlayers() {
-    int numPlayers;
+    float numPlayers;
     std::cin >> numPlayers;
     std::cout << '\n';
 
