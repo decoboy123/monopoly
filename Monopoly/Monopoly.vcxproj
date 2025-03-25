@@ -131,6 +131,7 @@
     <ClCompile Include="Chance.cpp" />
     <ClCompile Include="Community_chest.cpp" />
     <ClCompile Include="Dice.cpp" />
+    <ClCompile Include="GameStart.cpp" />
     <ClCompile Include="Monopoly.cpp" />
     <ClCompile Include="Rules.cpp" />
   </ItemGroup>
@@ -139,6 +140,7 @@
     <ClInclude Include="Chance.h" />
     <ClInclude Include="Community_chest.h" />
     <ClInclude Include="Dice.h" />
+    <ClInclude Include="GameStart.h" />
     <ClInclude Include="Monopoly.h" />
     <ClInclude Include="Rules.h" />
   </ItemGroup>

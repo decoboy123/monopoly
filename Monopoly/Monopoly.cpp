@@ -2,17 +2,14 @@
 #include <string>
 #include <cmath>
 #include <vector>
-
-
+#include <cstdlib>
+#include <ctime>
+#include <algorithm>
 #include "chance.h"
 #include "community_chest.h"
+#include "GameStart.h"
 
 using namespace std;
-
-struct Player {
-    string name;
-    vector<int> rolls; // Stores dice roll history
-};
 
 // Function to roll two dice
 pair<int, int> rollDice() {
@@ -21,40 +18,25 @@ pair<int, int> rollDice() {
 
 int main()
 {
-    //Initialising players and *pPlayers
-    int numPlayers;
+    // Welcome message and get number of players
+    welcomeMessage();
+    int numPlayers = getNumberOfPlayers();
+    vector<Player> players = getPlayerNames(numPlayers);
 
-    //Basic Hello Screen and User interface for player number
-    cout << "***************************MONOPOLY*******************************" << '\n';
-    cout << "             Welcome! This is our game of Monopoly!               " << '\n';
-    cout << "        Please enter the number of players playing today! (2-4):  " << '\n';
-    cout << "******************************************************************" << '\n';
-    
-    //User input stored in int players
-    std::cin >> numPlayers;
-
-    std::cout << '\n';
-
-    //Incase player enters number not between 2-4
-    while (numPlayers <= 1 || numPlayers >= 5) {
-        cout << "No you didn't enter an appropriate input! Try again! Enter the number of people playing between (2-4)" << '\n';
-        cin >> numPlayers;
-        cin.clear();
-        cin.ignore(1);  
+    // Option to display game rules
+    char showRules;
+    cout << "Would you like to see the game rules? (y/n): ";
+    cin >> showRules;
+    if (showRules == 'y' || showRules == 'Y') {
+        displayGameRules();
     }
 
-    vector<Player> players(numPlayers);
 
-    //For loop to gather player names
-    for (int i = 0; i < numPlayers; i++) {
-        cout << "Please enter first name of player #" << i + 1 << ": ";
-        cin >> players[i].name;
-    }
+    // Determine the order of play
+    determinePlayerOrder(players);
 
-    //Outout player chosen names and number
-    for (int i = 0; i < numPlayers; i++) {
-        std::cout << '\n' << "Player " << i + 1 << " is: " << players[i].name << '\n';
-    }
+
+
 
     std::cout << '\n';
 
