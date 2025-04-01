@@ -19,28 +19,31 @@ pair<int, int> rollDice() {
     return make_pair(rand() % 6 + 1, rand() % 6 + 1);
 }
 
-
-void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]) {
-    //reset player's old spot when they move spaces
+void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[], bool goToJail = false) {
+    // Reset player's old spot when they move spaces
     switch (playerIndex) {
-    case 0:p1Spot[players[playerIndex].position] = ' '; break;
-    case 1:p2Spot[players[playerIndex].position] = ' '; break;
-    case 2:p3Spot[players[playerIndex].position] = ' '; break;
-    case 3:p4Spot[players[playerIndex].position] = ' '; break;
+    case 0: p1Spot[players[playerIndex].position] = ' '; break;
+    case 1: p2Spot[players[playerIndex].position] = ' '; break;
+    case 2: p3Spot[players[playerIndex].position] = ' '; break;
+    case 3: p4Spot[players[playerIndex].position] = ' '; break;
     }
 
-    //update player position on board
-    players[playerIndex].position = (players[playerIndex].position + players[playerIndex].rolls.back()) % 40;
+    // Update player position on board
+    if (goToJail) {
+        players[playerIndex].position = 30; // Go to Jail position
+    }
+    else {
+        players[playerIndex].position = (players[playerIndex].position + players[playerIndex].rolls.back()) % 40;
+    }
 
-    //New player position
+    // New player position
     switch (playerIndex) {
-    case 0:p1Spot[players[playerIndex].position] = 'X'; break;
-    case 1:p2Spot[players[playerIndex].position] = 'O'; break;
-    case 2:p3Spot[players[playerIndex].position] = '['; break;
-    case 3:p4Spot[players[playerIndex].position] = '<'; break;
+    case 0: p1Spot[players[playerIndex].position] = 'X'; break;
+    case 1: p2Spot[players[playerIndex].position] = 'O'; break;
+    case 2: p3Spot[players[playerIndex].position] = '['; break;
+    case 3: p4Spot[players[playerIndex].position] = '<'; break;
     }
 }
-
 
 int main()
 {
@@ -60,7 +63,7 @@ int main()
     // Determine the order of play
     determinePlayerOrder(players);
 
-    //Initialising different spots to put on board for each player to jump between
+    // Initializing different spots to put on board for each player to jump between
     char p1Spot[40] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
     char p2Spot[40] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
     char p3Spot[40] = { ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ' };
@@ -68,30 +71,29 @@ int main()
 
     std::cout << '\n';
 
-    //Initalise a way to end the game
+    // Initialize a way to end the game
     bool running = true;
 
-    //Initialise balance for each player
-    double balance[] = { '1500', '1500', '1500', '1500' };
+    // Initialize balance for each player
+    double balance[] = { 1500, 1500, 1500, 1500 };
 
-    //Inform users of their starting balances
+    // Inform users of their starting balances
     std::cout << '\n' << "You each have: $1500 units in monopoly money to begin!" << '\n';
 
-
-    //Making every space have it's own personalised property 
+    // Making every space have its own personalized property 
     std::string spaces[41] = { "PASS GO!", "WHITECHAPEL ROAD", "COMMUNITY CHEST", "OLD KENT ROAD", "INCOME TAX", "MARLEBONE STATION", "THE ANGEL ISLINGTON", "CHANCE", "EUSTON ROAD",
                                "PENTONVILLE ROAD", "JAIL", "JUST VISITING", "PALL MALL", "ELECTRICAL COMPANY", "WHITEHALL", "NORTH UMBERLAND AVENUE", "FENCHURCH ST STATION",
                                " BOW STREET", "COMMUNITY CHEST", "MARLBOROUGH STREET", "VINE STREET", "FREE PARKING", "STRAND", "CHANCE", "FLEET STREET", "TRAFALGAR SQUARE","LIVERPOOL ST STATION",
                                "LEICESTER SQUARE", "COVENTRY STREET", "WATER WORKS", "PICCADILLY", "GO TO JAIL", "REGENT STREET", "OXFORD STREET", "COMMUNITY CHEST", "BOND STREET",
                                "KINGS CROSS STATION", "CHANCE", "PARK LANE", "NATIONAL INSURANCE", "MAYFAIR" };
 
-	//Function to draw a random chance card
-    srand(time(0)); // Seed random number generator            //implement am if statement when space positions are working to operate this function when chance is landed on
-    drawChanceCard(); // Call the function
-        
+    // Function to draw a random chance card
     srand(time(0)); // Seed random number generator
-	drawCommunityChestCard(); // Call the function       //again implement if statement to operate this function when community chest is landed on
-     
+    drawChanceCard(); // Call the function
+
+    srand(time(0)); // Seed random number generator
+    drawCommunityChestCard(); // Call the function
+
     int turn = 0;
     string command;
     vector<int> consecutiveDoubles(numPlayers, 0); // Initialize consecutiveDoubles vector
@@ -117,7 +119,7 @@ int main()
                 consecutiveDoubles[turn]++;
                 if (consecutiveDoubles[turn] == 2) {
                     cout << "You rolled a double two times in a row, go to jail" << endl;
-                    players[turn].position = 10; // Assuming position 10 is Jail
+                    movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, true);
                     consecutiveDoubles[turn] = 0;
                     turn = (turn + 1) % numPlayers;
                 }
