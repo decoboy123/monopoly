@@ -5,6 +5,6 @@
 #include <cstdlib>
 #include <ctime>
 
-void drawBoard();
+void displayBoard(char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]);
 
 #endif
