@@ -94,6 +94,7 @@ int main()
      
     int turn = 0;
     string command;
+    vector<int> consecutiveDoubles(numPlayers, 0); // Initialize consecutiveDoubles vector
 
     while (true) {
 
@@ -102,7 +103,7 @@ int main()
         cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice or 'e'/'exit' to quit: \n";
         cin >> command;
 
-        if (command == "roll"|| command == "ROLL" || command == "r" || command == "R") {
+        if (command == "roll" || command == "ROLL" || command == "r" || command == "R") {
             // Properly store the dice roll values
             pair<int, int> diceRoll = rollDice();
             int die1 = diceRoll.first;
@@ -112,12 +113,27 @@ int main()
             players[turn].rolls.push_back(total);
             cout << "\n" << players[turn].name << " rolled: " << die1 << " + " << die2 << " = " << total << endl;
 
-            movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot);
-
-            // Switch to next player
-            turn = (turn + 1) % numPlayers;
+            if (die1 == die2) {
+                consecutiveDoubles[turn]++;
+                if (consecutiveDoubles[turn] == 2) {
+                    cout << "You rolled a double two times in a row, go to jail" << endl;
+                    players[turn].position = 10; // Assuming position 10 is Jail
+                    consecutiveDoubles[turn] = 0;
+                    turn = (turn + 1) % numPlayers;
+                }
+                else {
+                    cout << "You rolled a double, roll again" << endl;
+                    movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot);
+                    continue;
+                }
+            }
+            else {
+                consecutiveDoubles[turn] = 0;
+                movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot);
+                turn = (turn + 1) % numPlayers;
+            }
         }
-        else if (command == "exit" || command =="EXIT" || command == "e" || command == "E") {
+        else if (command == "exit" || command == "EXIT" || command == "e" || command == "E") {
             cout << "Game Over! Here are the roll histories:\n";
             for (const auto& player : players) {
                 cout << player.name << "'s rolls: ";
@@ -134,5 +150,4 @@ int main()
     }
 
     return 0;
-
 }
