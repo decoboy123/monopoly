@@ -1,4 +1,5 @@
 #include "Chance.h"
+#include "GameStart.h"
 
 using namespace std;
 

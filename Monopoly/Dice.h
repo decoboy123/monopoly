@@ -1,9 +1,13 @@
-#pragma once
-class Dice
-{
-public :
+#ifndef DICE_H
+#define DICE_H
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include "GameStart.h"
 
-private:
+using namespace std;
 
-};
+
+
+#endif
 

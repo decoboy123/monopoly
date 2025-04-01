@@ -10,6 +10,7 @@
 #include "community_chest.h"
 #include "GameStart.h"
 #include "board.h"
+#include "dice.h"
 
 using namespace std;
 
@@ -17,7 +18,6 @@ using namespace std;
 pair<int, int> rollDice() {
     return make_pair(rand() % 6 + 1, rand() % 6 + 1);
 }
-
 
 
 void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]) {
@@ -40,6 +40,7 @@ void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2
     case 3:p4Spot[players[playerIndex].position] = '<'; break;
     }
 }
+
 
 int main()
 {
@@ -79,7 +80,7 @@ int main()
 
     //Making every space have it's own personalised property 
     std::string spaces[41] = { "PASS GO!", "WHITECHAPEL ROAD", "COMMUNITY CHEST", "OLD KENT ROAD", "INCOME TAX", "MARLEBONE STATION", "THE ANGEL ISLINGTON", "CHANCE", "EUSTON ROAD",
-                               "PENTONVILLE ROAD","JAIL", "JUST VISITING", "PALL MALL", "ELECTRICAL COMPANY", "WHITEHALL", "NORTH UMBERLAND AVENUE", "FENCHURCH ST STATION",
+                               "PENTONVILLE ROAD", "JAIL", "JUST VISITING", "PALL MALL", "ELECTRICAL COMPANY", "WHITEHALL", "NORTH UMBERLAND AVENUE", "FENCHURCH ST STATION",
                                " BOW STREET", "COMMUNITY CHEST", "MARLBOROUGH STREET", "VINE STREET", "FREE PARKING", "STRAND", "CHANCE", "FLEET STREET", "TRAFALGAR SQUARE","LIVERPOOL ST STATION",
                                "LEICESTER SQUARE", "COVENTRY STREET", "WATER WORKS", "PICCADILLY", "GO TO JAIL", "REGENT STREET", "OXFORD STREET", "COMMUNITY CHEST", "BOND STREET",
                                "KINGS CROSS STATION", "CHANCE", "PARK LANE", "NATIONAL INSURANCE", "MAYFAIR" };
