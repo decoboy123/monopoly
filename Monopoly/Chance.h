@@ -1,10 +1,10 @@
 #ifndef CHANCE_H
 #define CHANCE_H
 
-#include <iostream>
-#include <cstdlib>
-#include <ctime>
+#include "Monopoly.h"
+#include "Gamestart.h"
+#include <vector>
 
-void drawChanceCard(); // Function prototype
+void drawChanceCard(int playerIndex, std::vector<Player>& players); // Function prototype
 
 #endif // CHANCE_H

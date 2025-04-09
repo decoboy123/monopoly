@@ -7,6 +7,5 @@
 
 int main(); 
 
-char player1Icon = 'X';
 
 #endif 

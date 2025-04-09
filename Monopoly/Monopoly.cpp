@@ -19,6 +19,20 @@ pair<int, int> rollDice() {
     return make_pair(rand() % 6 + 1, rand() % 6 + 1);
 }
 
+void choosePlayerIcons(vector<Player>& players) {
+    char icon;
+    for (int i = 0; i < players.size(); i++) {
+        cout << players[i].name << ", please choose an icon for your player:" << endl;
+        cout << "Enter a single character (e.g., X, O, #, @): ";
+        cin >> icon;
+
+        // Store the icon in the player's icon field
+        players[i].icon = icon;
+
+        cout << players[i].name << "'s icon is now: " << players[i].icon << endl << endl;
+    }
+}
+
 void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[], bool goToJail = false) {
     // Reset player's old spot when they move spaces
     switch (playerIndex) {
@@ -35,18 +49,30 @@ void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2
     else {
         players[playerIndex].position = (players[playerIndex].position + players[playerIndex].rolls.back()) % 40;
     }
-
+    if (players[playerIndex].position == 0) {
+        players[playerIndex].lap++;
+    }
+    if (players[playerIndex].position == 2 || players[playerIndex].position == 17 || players[playerIndex].position == 33) {
+        cout << players[playerIndex].name << " landed on a Community Chest space!" << endl;
+        drawCommunityChestCard(playerIndex, players);
+    }
+    if (players[playerIndex].position == 7 || players[playerIndex].position == 22 || players[playerIndex].position == 36) {
+            cout << players[playerIndex].name << " landed on a Chance space!" << endl;
+        drawChanceCard(playerIndex, players);
+    }
     // New player position
     switch (playerIndex) {
-    case 0: p1Spot[players[playerIndex].position] = 'X'; break;
-    case 1: p2Spot[players[playerIndex].position] = 'O'; break;
-    case 2: p3Spot[players[playerIndex].position] = '['; break;
-    case 3: p4Spot[players[playerIndex].position] = '<'; break;
+    case 0: p1Spot[players[playerIndex].position] = players[playerIndex].icon; break;
+    case 1: p2Spot[players[playerIndex].position] = players[playerIndex].icon; break;
+    case 2: p3Spot[players[playerIndex].position] = players[playerIndex].icon; break;
+    case 3: p4Spot[players[playerIndex].position] = players[playerIndex].icon; break;
     }
 }
 
 int main()
 {
+    srand(time(0));
+
     // Welcome message and get number of players
     welcomeMessage();
     int numPlayers = getNumberOfPlayers();
@@ -59,6 +85,8 @@ int main()
     if (showRules == 'y' || showRules == 'Y') {
         displayGameRules();
     }
+
+    choosePlayerIcons(players);
 
     // Determine the order of play
     determinePlayerOrder(players);
@@ -74,9 +102,6 @@ int main()
     // Initialize a way to end the game
     bool running = true;
 
-    // Initialize balance for each player
-    double balance[] = { 1500, 1500, 1500, 1500 };
-
     // Inform users of their starting balances
     std::cout << '\n' << "You each have: $1500 units in monopoly money to begin!" << '\n';
 
@@ -87,12 +112,7 @@ int main()
                                "LEICESTER SQUARE", "COVENTRY STREET", "WATER WORKS", "PICCADILLY", "GO TO JAIL", "REGENT STREET", "OXFORD STREET", "COMMUNITY CHEST", "BOND STREET",
                                "KINGS CROSS STATION", "CHANCE", "PARK LANE", "NATIONAL INSURANCE", "MAYFAIR" };
 
-    // Function to draw a random chance card
-    srand(time(0)); // Seed random number generator
-    drawChanceCard(); // Call the function
-
-    srand(time(0)); // Seed random number generator
-    drawCommunityChestCard(); // Call the function
+    
 
     int turn = 0;
     string command;

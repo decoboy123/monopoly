@@ -38,13 +38,16 @@ struct Player {
     std::vector<int> rolls; // Stores dice roll history
     int initialRoll; // Stores the initial roll to determine order
     int position;
-    float balance; //retrieve from here when dispaying balances. 
-    bool jail; 
+    float balance = 1500; //retrieve from here when dispaying balances. 
+    bool jail;
+    bool jailCard;
+    int lap;
+    char icon;
 };
 
 void welcomeMessage();
 int getNumberOfPlayers();
-std::vector<Player> getPlayerNames(int numPlayers);
+std::vector<Player> getPlayerNames(int numPlayers); 
 void determinePlayerOrder(std::vector<Player>& players);
 void displayGameRules();
 
