@@ -37,12 +37,12 @@ struct Player {
     std::string name;
     std::vector<int> rolls; // Stores dice roll history
     int initialRoll; // Stores the initial roll to determine order
-    int position;
+	int position; // Current position on the board
     float balance = 1500; //retrieve from here when dispaying balances. 
-    bool jail;
-    bool jailCard;
-    int lap;
-    char icon;
+	bool jail; // Indicates if the player is in jail
+	bool jailCard; // Indicates if the player has a "Get Out of Jail Free" card
+	int lap; // Number of laps completed
+	char icon; // Icon representing the player on the board
 };
 
 void welcomeMessage();

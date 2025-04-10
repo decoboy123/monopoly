@@ -6,7 +6,7 @@ using namespace std;
 
 void drawChanceCard(int playerIndex, std::vector<Player>& players) {
 
-    int event = rand() % 8; //chooses random event from 1-12, can change the 12 if more or less switches made
+    int event = rand() % 7; //chooses random event from 1-7, can change the 7 if we want to
     switch (event) {
     case 0:
         cout << players[playerIndex].name << " draws a Chance card: Advance to Go (Collect $200)" << '\n';
@@ -26,8 +26,11 @@ void drawChanceCard(int playerIndex, std::vector<Player>& players) {
         break;
     case 3:
         cout << players[playerIndex].name << " draws a Chance card: Go directly to Jail! Do not pass Go, do not collect $200" << '\n';
-        // Send player to Jail (position 30)
-        players[playerIndex].position = 30;
+        // Send player to Jail (position 10)
+        players[playerIndex].position = 10;
+        players[playerIndex].jail = true;
+		
+        
         break;
     case 4:
         cout << players[playerIndex].name << " draws a Chance card: Pay poor tax of $15" << '\n';
@@ -39,16 +42,9 @@ void drawChanceCard(int playerIndex, std::vector<Player>& players) {
         // Move player to Marlebone Station (position 5)
         players[playerIndex].position = 5;
         break;
+    
+        
     case 6:
-        cout << players[playerIndex].name << " draws a Chance card: You have been elected Chairman of the Board! Pay each player $50" << '\n';
-        // Deduct $50 from the player's balance and give it to each other player
-        players[playerIndex].balance -= 50 * (players.size() - 1);
-        for (int i = 0; i < players.size(); i++) {
-            if (i != playerIndex) {
-                players[i].balance += 50;
-            }
-        }
-    case 7:
         cout << players[playerIndex].name << " draws a Chance card: Your building loan matures! Collect $150" << '\n';
         // Add $150 to the player's balance
         players[playerIndex].balance += 150;

@@ -42,18 +42,21 @@ void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2
     case 3: p4Spot[players[playerIndex].position] = ' '; break;
     }
 
+    // Track the player's previous position
+    int previousPosition = players[playerIndex].position;
+
     // Update player position on board
     if (goToJail) {
-        players[playerIndex].position = 30; // Go to Jail position
+        players[playerIndex].position = 10; // Jail position
         players[playerIndex].jail = true;  // Set jail status to true
         cout << players[playerIndex].name << " has been sent to jail!\n";
 
         // Display the player's character in the "Go to Jail" space
         switch (playerIndex) {
-        case 0: p1Spot[30] = players[playerIndex].icon; break;
-        case 1: p2Spot[30] = players[playerIndex].icon; break;
-        case 2: p3Spot[30] = players[playerIndex].icon; break;
-        case 3: p4Spot[30] = players[playerIndex].icon; break;
+        case 0: p1Spot[10] = players[playerIndex].icon; break;
+        case 1: p2Spot[10] = players[playerIndex].icon; break;
+        case 2: p3Spot[10] = players[playerIndex].icon; break;
+        case 3: p4Spot[10] = players[playerIndex].icon; break;
         }
 
         // Initialize jailTurns to 1 so options are presented on the next turn
@@ -67,14 +70,14 @@ void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2
         if (players[playerIndex].position == 30) {
             cout << players[playerIndex].name << " landed on the 'Go to Jail' space!" << endl;
             players[playerIndex].jail = true;  // Set jail status to true
-            players[playerIndex].position = 30; // Move player to Jail position
+            players[playerIndex].position = 10; // Move player to Jail position
 
             // Display the player's character in the "Go to Jail" space
             switch (playerIndex) {
-            case 0: p1Spot[30] = players[playerIndex].icon; break;
-            case 1: p2Spot[30] = players[playerIndex].icon; break;
-            case 2: p3Spot[30] = players[playerIndex].icon; break;
-            case 3: p4Spot[30] = players[playerIndex].icon; break;
+            case 0: p1Spot[10] = players[playerIndex].icon; break;
+            case 1: p2Spot[10] = players[playerIndex].icon; break;
+            case 2: p3Spot[10] = players[playerIndex].icon; break;
+            case 3: p4Spot[10] = players[playerIndex].icon; break;
             }
 
             // Initialize jailTurns to 1 so options are presented on the next turn
@@ -87,16 +90,46 @@ void movePlayer(int playerIndex, vector<Player>& players, char p1Spot[], char p2
         }
     }
 
+    // Check if the player has passed "Go"
+    if (previousPosition > players[playerIndex].position) {
+        players[playerIndex].balance += 200;
+        cout << players[playerIndex].name << " passed 'Go' and collected $200!\n";
+        cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
+    }
     if (players[playerIndex].position == 0) {
         players[playerIndex].lap++;
     }
+
+	// Check if the player has landed on a Community Chest space
     if (players[playerIndex].position == 2 || players[playerIndex].position == 17 || players[playerIndex].position == 33) {
         cout << players[playerIndex].name << " landed on a Community Chest space!" << endl;
         drawCommunityChestCard(playerIndex, players);
+		if (players[playerIndex].jailCard) {
+			cout << players[playerIndex].name << " has a 'Get Out of Jail Free' card!" << endl;
+			cout << "You can use this card to get out of jail at any time." << endl;
+		}
+        
     }
+
+	// Check if the player has landed on a Chance space
     if (players[playerIndex].position == 7 || players[playerIndex].position == 22 || players[playerIndex].position == 36) {
         cout << players[playerIndex].name << " landed on a Chance space!" << endl;
         drawChanceCard(playerIndex, players);
+		if (players[playerIndex].jailCard) {
+			cout << players[playerIndex].name << " has a 'Get Out of Jail Free' card!" << endl;
+			cout << "You can use this card to get out of jail at any time." << endl;
+		}
+    } 
+
+	// Check if the player has landed on an Income Tax space
+    if (players[playerIndex].position == 4) { //Income Tax Initiated for position on the board
+        cout << players[playerIndex].name << " landed on a Income Tax!" << endl;
+		cout << "You must pay $200 in taxes." << endl;
+		players[playerIndex].balance -= 200;
+		if (players[playerIndex].balance < 0) {
+			cout << "You don't have enough money to pay the tax! You go bankrupt." << endl;
+		}
+        cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
     }
 
     // New player position
@@ -170,13 +203,14 @@ int main() {
                 cout << players[turn].name << " is in jail. You have two options:\n";
                 cout << "1. Pay $50 fine to get out of jail (if balance >= $50).\n";
                 cout << "2. Attempt to roll doubles.\n";
-                cout << "Enter 'pay' to pay the fine or 'roll' to roll the dice: ";
+                cout << "Enter 'pay' to pay the fine or 'roll' to roll the dice: \n ";
+				cout << "Your current balance is $" << players[turn].balance << endl; // Display current balance so player can decided whether to pay or not
                 cin >> command;
 
-                if (command == "pay" || command == "PAY") {
+				if (command == "pay" || command == "PAY" || command == "p" || command == "P") { //Added new commands to pay fine
                     if (players[turn].balance >= 50) {
                         players[turn].balance -= 50; // Deduct $50 from the player's balance
-                        players[turn].jail = false;
+                        players[turn].jail = false; 
                         jailTurns[turn] = 0;
                         cout << players[turn].name << " paid the fine and is now out of jail.\n";
                         cout << players[turn].name << "'s updated balance: $" << players[turn].balance << endl; // Display updated balance
