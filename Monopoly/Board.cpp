@@ -51,9 +51,9 @@ void displayBoard(char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]) {
     std::cout << " HALL  |    " << p4Spot[13] << "     |                                                                                                  |    " << p4Spot[37] << "     |             " << '\n';
     std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
     std::cout << "       |    " << p1Spot[12] << "     |                                                                                                  |    " << p1Spot[38] << "     |             " << '\n';
-    std::cout << " ELECT |    " << p2Spot[12] << "     |                                                                                                  |    " << p2Spot[38] << "     | NATIONAL    " << '\n';
-    std::cout << " COMP  |    " << p3Spot[12] << "     |                                                                                                  |    " << p3Spot[38] << "     | INSURANCE   " << '\n';
-    std::cout << "       |    " << p4Spot[12] << "     |                                                                                                  |    " << p4Spot[38] << "     |             " << '\n';
+    std::cout << " ELECT |    " << p2Spot[12] << "     |                                                                                                  |    " << p2Spot[38] << "     | SUPER       " << '\n';
+    std::cout << " COMP  |    " << p3Spot[12] << "     |                                                                                                  |    " << p3Spot[38] << "     | TAX         " << '\n';
+    std::cout << "       |    " << p4Spot[12] << "     |                                                                                                  |    " << p4Spot[38] << "     |(PAY $100)   " << '\n';
     std::cout << "       |__________|                                                                                                  |__________|             " << '\n';
     std::cout << "       |    " << p1Spot[11] << "     |                                                                                                  |    " << p1Spot[39] << "     |             " << '\n';
     std::cout << " PALL  |    " << p2Spot[11] << "     |                                                                                                  |    " << p2Spot[39] << "     |             " << '\n';
@@ -65,7 +65,7 @@ void displayBoard(char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]) {
     std::cout << "       |    " << p3Spot[10] << "     |     " << p3Spot[9] << "    |    " << p3Spot[8] << "     |    " << p3Spot[7] << "     |    " << p3Spot[6] << "     |    " << p3Spot[5] << "     |    " << p3Spot[4] << "     |    " << p3Spot[3] << "     |    " << p3Spot[2] << "     |   " << p3Spot[1] << "      |    " << p3Spot[0] << "     |  AS YOU     " << '\n';
     std::cout << "       |    " << p4Spot[10] << "     |     " << p4Spot[9] << "    |    " << p4Spot[8] << "     |    " << p4Spot[7] << "     |    " << p4Spot[6] << "     |    " << p4Spot[5] << "     |    " << p4Spot[4] << "     |    " << p4Spot[3] << "     |    " << p4Spot[2] << "     |   " << p4Spot[1] << "      |    " << p4Spot[0] << "     |  PASS GO    " << '\n';
     std::cout << "       |__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|__________|             " << '\n';
-    std::cout << " JUST               PENTONVI   EUSTON     CHANCE    THE ANGEL  MARLEBONE    INCOME     OLD KENT COMMUNTIY    WHITECHAP                        " << '\n';
-    std::cout << " VISITING            ROAD       ROAD         ?      ISLINGTON   STATION       TAX        ROAD      CHEST       ROAD         \n                    " << '\n';
+    std::cout << " JUST               PENTONVI   EUSTON     CHANCE    THE ANGEL  MARLEBONE  INCOME TAX  OLD KENT   COMMUNTIY  WHITECHAP                       " << '\n';
+    std::cout << " VISITING            ROAD       ROAD         ?      ISLINGTON   STATION   (PAY $200)    ROAD        CHEST      ROAD         \n                   " << '\n';
 
 }

@@ -98,7 +98,7 @@ void movePlayer(int playerIndex, std::vector<Player>& players, char p1Spot[], ch
 
     // Check if the player has landed on an Income Tax space
     if (players[playerIndex].position == 4) { //Income Tax Initiated for position on the board
-        cout << players[playerIndex].name << " landed on a Income Tax!" << endl;
+        cout << players[playerIndex].name << " landed on Income Tax!" << endl;
         cout << "You must pay $200 in taxes." << endl;
         players[playerIndex].balance -= 200;
         if (players[playerIndex].balance < 0) {
@@ -106,6 +106,17 @@ void movePlayer(int playerIndex, std::vector<Player>& players, char p1Spot[], ch
         }
         cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
     }
+
+	// Check if the player has landed on a Super Tax space
+	if (players[playerIndex].position == 38) { //Super Tax Initiated for position on the board
+		cout << players[playerIndex].name << " landed on Super Tax!" << endl;
+		cout << "You must pay $100 in taxes." << endl;
+		players[playerIndex].balance -= 100;
+		if (players[playerIndex].balance < 0) {
+			cout << "You don't have enough money to pay the tax! You go bankrupt." << endl;
+		}
+		cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
+	}
 
     // New player position
     switch (playerIndex) {
