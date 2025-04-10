@@ -134,6 +134,8 @@
     <ClCompile Include="Endgame.cpp" />
     <ClCompile Include="GameStart.cpp" />
     <ClCompile Include="Monopoly.cpp" />
+    <ClCompile Include="movePlayer.cpp" />
+    <ClCompile Include="Properties.cpp" />
     <ClCompile Include="Rules.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -144,6 +146,8 @@
     <ClInclude Include="Endgame.h" />
     <ClInclude Include="GameStart.h" />
     <ClInclude Include="Monopoly.h" />
+    <ClInclude Include="movePlayer.h" />
+    <ClInclude Include="Properties.h" />
     <ClInclude Include="Rules.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

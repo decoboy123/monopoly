@@ -33,7 +33,8 @@
    */
 
 
-struct Player {
+class Player {
+public: 
     std::string name;
     std::vector<int> rolls; // Stores dice roll history
     int initialRoll; // Stores the initial roll to determine order
@@ -43,6 +44,10 @@ struct Player {
 	bool jailCard; // Indicates if the player has a "Get Out of Jail Free" card
 	int lap; // Number of laps completed
 	char icon; // Icon representing the player on the board
+    
+    std::vector<std::string> properties;
+
+    
 };
 
 void welcomeMessage();
