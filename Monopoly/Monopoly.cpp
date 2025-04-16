@@ -20,7 +20,7 @@ void sendPlayerToJail(Player& player, vector<int>& jailTurns, int playerIndex) {
     player.jail = true;
     jailTurns[playerIndex] = 0; // Reset jail turns
     // Move the player to the jail position on the board
-    player.position = 10; // Assuming position 10 is the jail space
+    player.position = 10; 
 }
 
 

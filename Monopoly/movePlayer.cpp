@@ -2,9 +2,11 @@
 #include "community_chest.h"
 #include "monopoly.h"
 #include "Chance.h"
-#include <vector>
 #include "gamestart.h"
+#include "properties.h"
+
 #include <iostream>
+#include <vector>
 
 using namespace std;
 
@@ -107,16 +109,16 @@ void movePlayer(int playerIndex, std::vector<Player>& players, char p1Spot[], ch
         cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
     }
 
-	// Check if the player has landed on a Super Tax space
-	if (players[playerIndex].position == 38) { //Super Tax Initiated for position on the board
-		cout << players[playerIndex].name << " landed on Super Tax!" << endl;
-		cout << "You must pay $100 in taxes." << endl;
-		players[playerIndex].balance -= 100;
-		if (players[playerIndex].balance < 0) {
-			cout << "You don't have enough money to pay the tax! You go bankrupt." << endl;
-		}
-		cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
-	}
+    // Check if the player has landed on a Super Tax space
+    if (players[playerIndex].position == 38) { //Super Tax Initiated for position on the board
+        cout << players[playerIndex].name << " landed on Super Tax!" << endl;
+        cout << "You must pay $100 in taxes." << endl;
+        players[playerIndex].balance -= 100;
+        if (players[playerIndex].balance < 0) {
+            cout << "You don't have enough money to pay the tax! You go bankrupt." << endl;
+        }
+        cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
+    }
 
     // New player position
     switch (playerIndex) {
@@ -125,4 +127,60 @@ void movePlayer(int playerIndex, std::vector<Player>& players, char p1Spot[], ch
     case 2: p3Spot[players[playerIndex].position] = players[playerIndex].icon; break;
     case 3: p4Spot[players[playerIndex].position] = players[playerIndex].icon; break;
     }
+
+    // Check if the player has completed at least one round
+    if (previousPosition > players[playerIndex].position) {
+        players[playerIndex].lap++;
+    }
+
+    // Check if the player landed on a property
+    if (players[playerIndex].position < propertyPrices.size()) {
+        // Exclude special spots
+        if (players[playerIndex].position != 0 && players[playerIndex].position != 2 && players[playerIndex].position != 4 &&
+            players[playerIndex].position != 7 && players[playerIndex].position != 10 && players[playerIndex].position != 17 &&
+            players[playerIndex].position != 20 && players[playerIndex].position != 22 && players[playerIndex].position != 30 &&
+            players[playerIndex].position != 33 && players[playerIndex].position != 36 && players[playerIndex].position != 38) {
+
+            if (propertyPrices[players[playerIndex].position] > 0) {
+                int owner = propertyOwners[players[playerIndex].position];
+                if (owner == -1) {
+                    // Property is not owned
+                    if (players[playerIndex].lap > 0) {
+                        cout << players[playerIndex].name << " landed on " << properties[players[playerIndex].position] << "!. Would you like to buy it for $" << propertyPrices[players[playerIndex].position] << " ? (y / n) : \n ";
+						cout << "Your current balance: $" << players[playerIndex].balance << "\n";
+                        string buyProperty;
+                        cin >> buyProperty;
+						
+                        if (buyProperty == "y" || buyProperty == "Y" || buyProperty == "YES" || buyProperty == "yes") {
+                            if (players[playerIndex].balance >= propertyPrices[players[playerIndex].position]) {
+                                players[playerIndex].balance -= propertyPrices[players[playerIndex].position];
+                                propertyOwners[players[playerIndex].position] = playerIndex;
+                                cout << players[playerIndex].name << " bought the property for $" << propertyPrices[players[playerIndex].position] << ".\n";
+								cout << players[playerIndex].name << "'s new balance: $" << players[playerIndex].balance << "\n";
+                            }
+							else if (players[playerIndex].balance < propertyPrices[players[playerIndex].position]) {
+								cout << "You don't have enough money to buy this property! You need $" << propertyPrices[players[playerIndex].position] << " to buy it.\n";
+							}
+                        }
+						if (buyProperty == "n" || buyProperty == "N" || buyProperty == "NO" || buyProperty == "no") {
+							cout << players[playerIndex].name << " chose not to buy the property.\n";
+						}
+                    }
+                }
+                else if (owner != playerIndex) {
+                    // Property is owned by another player
+
+                    int rent = rentPrices[players[playerIndex].position];
+                    players[playerIndex].balance -= rent;
+                    players[owner].balance += rent;
+                    cout << players[playerIndex].name << " landed on " << players[owner].name << "'s property and paid $" << rent << " in rent.\n";
+                    cout << players[playerIndex].name << "'s new balance: $" << players[playerIndex].balance << "\n";
+                    cout << players[owner].name << "'s new balance: $" << players[owner].balance << "\n";
+                }
+            }
+        }
+    }
 }
+
+
+

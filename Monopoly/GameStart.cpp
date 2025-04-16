@@ -4,10 +4,12 @@
 #include <ctime>
 
 void welcomeMessage() {
-    std::cout << "***************************MONOPOLY*******************************" << '\n';
-    std::cout << "             Welcome! This is our game of Monopoly!               " << '\n';
-    std::cout << "        Please enter the number of players playing today! (2-4):  " << '\n';
-    std::cout << "******************************************************************" << '\n';
+    std::cout << "*******************************MONOPOLY***********************************" << '\n';
+    std::cout << "                 Welcome! This is our game of Monopoly!               " << '\n';
+	std::cout << "     We recommend you track who owns what property with pen and paper!" << '\n';  
+	std::cout << " We also recommend you keep track of houses and hotel count on properties" << '\n';
+    std::cout << "     Please enter the number of players playing today! (2-4):     " << '\n';
+    std::cout << "**************************************************************************" << '\n';
 }
 
 int getNumberOfPlayers() {
@@ -81,6 +83,7 @@ void displayGameRules() {
     std::cout << "2. If a player lands on an unowned property, they may buy it from the bank." << '\n';
     std::cout << "3. If a player lands on a property owned by another player, they must pay rent." << '\n';
     std::cout << "4. Players can build houses and hotels on their properties to increase rent." << '\n';
-    std::cout << "5. The game continues until only one player remains solvent." << '\n';
+	std::cout << "5. If a player goes bankrupt they're eliminated." << '\n';
+    std::cout << "6. The game continues until only one player remains." << '\n';
     std::cout << "************************************************************************" << '\n';
 }
