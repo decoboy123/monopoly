@@ -2,6 +2,9 @@
 #include <algorithm>
 #include <cstdlib>
 #include <ctime>
+#include "Properties.h"
+
+
 
 void welcomeMessage() {
     std::cout << "*******************************MONOPOLY***********************************" << '\n';
@@ -10,6 +13,18 @@ void welcomeMessage() {
 	std::cout << " We also recommend you keep track of houses and hotel count on properties" << '\n';
     std::cout << "     Please enter the number of players playing today! (2-4):     " << '\n';
     std::cout << "**************************************************************************" << '\n';
+}
+
+void displayProperties(const std::vector<Player>& players, const std::vector<int>& propertyOwners, const std::vector<std::string>& properties) {
+    cout << "Properties and their owners:\n";
+    for (size_t i = 0; i < properties.size(); ++i) {
+        if (propertyOwners[i] != -1) {
+            cout << properties[i] << " is owned by " << players[propertyOwners[i]].name << "\n";
+        }
+        else {
+            cout << properties[i] << " is not owned by anyone\n";
+        }
+    }
 }
 
 int getNumberOfPlayers() {

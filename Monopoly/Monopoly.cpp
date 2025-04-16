@@ -12,6 +12,8 @@
 #include "GameStart.h"
 #include "board.h"
 #include "dice.h"
+#include "Properties.cpp"
+#include "Properties.h"
 
 using namespace std;
 
@@ -201,50 +203,58 @@ int main() {
 
         else {
             // Handle regular player's turn
-            cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice or 'e'/'exit' to quit: \n";
-            cin >> command;
+            bool turnComplete = false;
+            while (!turnComplete) {
+                cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice, 'p' to see property ownership, or 'e'/'exit' to quit: \n";
+                cin >> command;
 
-            if (command == "roll" || command == "ROLL" || command == "r" || command == "R") {
-                // Properly store the dice roll values
-                pair<int, int> diceRoll = rollDice();
-                int die1 = diceRoll.first;
-                int die2 = diceRoll.second;
-                int total = die1 + die2;
+                if (command == "roll" || command == "ROLL" || command == "r" || command == "R") {
+                    // Properly store the dice roll values
+                    pair<int, int> diceRoll = rollDice();
+                    int die1 = diceRoll.first;
+                    int die2 = diceRoll.second;
+                    int total = die1 + die2;
 
-                players[turn].rolls.push_back(total);
-                cout << "\n" << players[turn].name << " rolled: " << die1 << " + " << die2 << " = " << total << endl;
+                    players[turn].rolls.push_back(total);
+                    cout << "\n" << players[turn].name << " rolled: " << die1 << " + " << die2 << " = " << total << endl;
 
-                if (die1 == die2) {
-                    consecutiveDoubles[turn]++;
-                    if (consecutiveDoubles[turn] == 2) {
-                        cout << "You rolled a double two times in a row, go to jail" << endl;
-                        movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns, true);
-                        consecutiveDoubles[turn] = 0;
+                    if (die1 == die2) {
+                        consecutiveDoubles[turn]++;
+                        if (consecutiveDoubles[turn] == 2) {
+                            cout << "You rolled a double two times in a row, go to jail" << endl;
+                            movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns, true);
+                            consecutiveDoubles[turn] = 0;
+                        }
+                        else {
+                            cout << "You rolled a double, roll again" << endl;
+                            movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
+                            continue; // Allow the player to roll again
+                        }
                     }
                     else {
-                        cout << "You rolled a double, roll again" << endl;
+                        consecutiveDoubles[turn] = 0;
                         movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
-                        continue; // Allow the player to roll again
                     }
+
+					turnComplete = true; // End the player's turn
+                }
+                else if (command == "p" || command == "P") {
+                    displayProperties(players, propertyOwners, properties);
+                }
+                else if (command == "exit" || command == "EXIT" || command == "e" || command == "E") {
+                    cout << "Game Over! Here are the roll histories:\n";
+                    for (const auto& player : players) {
+                        cout << player.name << "'s rolls: ";
+                        for (int roll : player.rolls) {
+                            cout << roll << " ";
+                        }
+                        cout << endl;
+                    }
+                    break;
                 }
                 else {
-                    consecutiveDoubles[turn] = 0;
-                    movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
+                    cout << "Invalid command. Type 'roll' to roll the dice, 'p' to see property ownership or 'exit' to quit.\n";
                 }
-            }
-            else if (command == "exit" || command == "EXIT" || command == "e" || command == "E") {
-                cout << "Game Over! Here are the roll histories:\n";
-                for (const auto& player : players) {
-                    cout << player.name << "'s rolls: ";
-                    for (int roll : player.rolls) {
-                        cout << roll << " ";
-                    }
-                    cout << endl;
-                }
-                break;
-            }
-            else {
-                cout << "Invalid command. Type 'roll' to roll the dice or 'exit' to quit.\n";
             }
         }
 

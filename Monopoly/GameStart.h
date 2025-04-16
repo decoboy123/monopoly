@@ -45,9 +45,9 @@ public:
 	int lap; // Number of laps completed
 	char icon; // Icon representing the player on the board
     
-    std::vector<std::string> properties;
+	std::vector<std::string> properties; // Properties owned by the player
 
-    
+
 };
 
 void welcomeMessage();
@@ -55,5 +55,6 @@ int getNumberOfPlayers();
 std::vector<Player> getPlayerNames(int numPlayers); 
 void determinePlayerOrder(std::vector<Player>& players);
 void displayGameRules();
+void displayProperties(const std::vector<Player>& players, const std::vector<int>& propertyOwners, const std::vector<std::string>& properties);
 
 #endif // GAMESTART_H
