@@ -93,102 +93,62 @@ int main() {
         displayBoard(p1Spot, p2Spot, p3Spot, p4Spot);
 
         if (players[turn].jail) {
-            if (jailTurns[turn] == 0) {
-                // First turn in jail: Announce but do not present options
-                cout << players[turn].name << " has been sent to jail. They must wait until their next turn to attempt to leave.\n";
-                jailTurns[turn]++; // Increment jail turn counter
+            // Check if the player has a "Get Out of Jail Free" card
+            if (players[turn].jailCard) {
+                cout << players[turn].name << ", you have a 'Get Out of Jail Free' card.\n";
+                cout << "Would you like to use it? (y/n): ";
+                char useCard;
+                cin >> useCard;
+                if (useCard == 'y' || useCard == 'Y') {
+                    players[turn].jailCard = false; // Use the card
+                    players[turn].jail = false;    // Release from jail
+                    jailTurns[turn] = 0;          // Reset jail turns
+                    cout << players[turn].name << " used their 'Get Out of Jail Free' card and is now out of jail.\n";
+                    // Allow the player to proceed with their turn
+                    continue;
+                }
             }
-            else if (jailTurns[turn] >= 1) {
-                // Check if the player has a "Get Out of Jail Free" card
-                if (players[turn].jailCard) {
-                    cout << players[turn].name << ", you have a 'Get Out of Jail Free' card.\n";
-                    cout << "Would you like to use it? (y/n): ";
-                    char useCard;
-                    cin >> useCard;
-                    if (useCard == 'y' || useCard == 'Y') {
-                        players[turn].jailCard = false; // Use the card
-                        players[turn].jail = false;    // Release from jail
-                        jailTurns[turn] = 0;          // Reset jail turns
-                        cout << players[turn].name << " used their 'Get Out of Jail Free' card and is now out of jail.\n";
 
-                        // Allow the player to roll the dice for their turn
-                        cout << players[turn].name << ", you may now roll the dice for your turn.\n";
-                        cin >> command;
-                        if (command == "roll" || command == "ROLL" || command == "r" || command == "R") {
-                            pair<int, int> diceRoll = rollDice();
-                            int die1 = diceRoll.first;
-                            int die2 = diceRoll.second;
-                            int total = die1 + die2;
+            // If the player is still in jail, present other options
+            cout << players[turn].name << " is in jail. You have the following options:\n";
+            cout << "1. Pay $50 fine to get out of jail (if balance >= $50).\n";
+            cout << "2. Attempt to roll doubles.\n";
+            cout << "Enter 'pay' to pay the fine or 'roll' to roll the dice: \n";
+            cout << "Your current balance is $" << players[turn].balance << endl;
+            cin >> command;
 
-                            players[turn].rolls.push_back(total);
-                            cout << "\n" << players[turn].name << " rolled: " << die1 << " + " << die2 << " = " << total << endl;
-
-                            if (die1 == die2) {
-                                consecutiveDoubles[turn]++;
-                                if (consecutiveDoubles[turn] == 2) {
-                                    cout << "You rolled a double two times in a row, go to jail" << endl;
-                                    sendPlayerToJail(players[turn], jailTurns, turn);
-                                    consecutiveDoubles[turn] = 0;
-                                }
-                                else {
-                                    cout << "You rolled a double, roll again" << endl;
-                                    movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
-                                    continue; // Allow the player to roll again
-                                }
-                            }
-                            else {
-                                consecutiveDoubles[turn] = 0;
-                                movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
-                            }
-                        }
-                        // Move to the next player after rolling
-                        turn = (turn + 1) % numPlayers;
-                        continue;
-                    }
+            if (command == "pay" || command == "PAY" || command == "p" || command == "P") {
+                if (players[turn].balance >= 50) {
+                    players[turn].balance -= 50;
+                    players[turn].jail = false;
+                    jailTurns[turn] = 0;
+                    cout << players[turn].name << " paid the fine and is now out of jail.\n";
                 }
+                else {
+                    cout << "Insufficient balance to pay the fine. You must roll the dice.\n";
+                }
+            }
 
-                // Present the original options if the player chooses not to use the card
-                cout << players[turn].name << " is in jail. You have the following options:\n";
-                cout << "1. Pay $50 fine to get out of jail (if balance >= $50).\n";
-                cout << "2. Attempt to roll doubles.\n";
-                cout << "Enter 'pay' to pay the fine or 'roll' to roll the dice: \n";
-                cout << "Your current balance is $" << players[turn].balance << endl; // Display current balance
-                cin >> command;
+            if (players[turn].jail) { // Still in jail, attempt to roll doubles
+                pair<int, int> diceRoll = rollDice();
+                int die1 = diceRoll.first;
+                int die2 = diceRoll.second;
+                cout << players[turn].name << " rolled: " << die1 << " + " << die2 << endl;
 
-                if (command == "pay" || command == "PAY" || command == "p" || command == "P") {
-                    if (players[turn].balance >= 50) {
-                        players[turn].balance -= 50; // Deduct $50 from the player's balance
+                if (die1 == die2) {
+                    players[turn].jail = false;
+                    jailTurns[turn] = 0;
+                    cout << "You rolled doubles and are now out of jail!\n";
+                }
+                else {
+                    jailTurns[turn]++;
+                    if (jailTurns[turn] == 3) {
                         players[turn].jail = false;
                         jailTurns[turn] = 0;
-                        cout << players[turn].name << " paid the fine and is now out of jail.\n";
-                        cout << players[turn].name << "'s updated balance: $" << players[turn].balance << endl; // Display updated balance
+                        cout << players[turn].name << " has spent 2 turns in jail and is now free.\n";
                     }
                     else {
-                        cout << "Insufficient balance to pay the fine. You must roll the dice.\n";
-                    }
-                }
-
-                if (players[turn].jail) { // Still in jail, attempt to roll doubles
-                    pair<int, int> diceRoll = rollDice();
-                    int die1 = diceRoll.first;
-                    int die2 = diceRoll.second;
-                    cout << players[turn].name << " rolled: " << die1 << " + " << die2 << endl;
-
-                    if (die1 == die2) {
-                        players[turn].jail = false;
-                        jailTurns[turn] = 0;
-                        cout << "You rolled doubles and are now out of jail!\n";
-                    }
-                    else {
-                        jailTurns[turn]++;
-                        if (jailTurns[turn] == 3) {
-                            players[turn].jail = false;
-                            jailTurns[turn] = 0;
-                            cout << players[turn].name << " has spent 2 turns in jail and is now free.\n";
-                        }
-                        else {
-                            cout << "You did not roll doubles. You remain in jail.\n";
-                        }
+                        cout << "You did not roll doubles. You have 1 more attempt to roll doubles.\n";
                     }
                 }
             }
