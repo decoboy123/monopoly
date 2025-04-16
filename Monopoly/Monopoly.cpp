@@ -94,8 +94,27 @@ int main() {
     while (true) {
         displayBoard(p1Spot, p2Spot, p3Spot, p4Spot);
 
+        // Check for game-ending conditions
+        for (int i = 0; i < players.size(); i++) {
+            if (players[i].balance >= 5000) {
+                cout << "Congratulations! " << players[i].name << " has won the game of Monopoly!\n";
+                return 0; // End the game
+            }
+            if (players[i].balance <= 0) {
+                cout << players[i].name << " has declared bankruptcy and is out of the game.\n";
+                players.erase(players.begin() + i); // Remove the bankrupt player
+                i--; // Adjust index after removal
+            }
+        }
+
+        // Check if only one player remains
+        if (players.size() == 1) {
+            cout << "Congratulations! " << players[0].name << " is the last player remaining and wins the game of Monopoly!\n";
+            return 0; // End the game
+        }
+
         if (players[turn].jail) {
-            // Check if the player has a "Get Out of Jail Free" card
+            // Jail logic (unchanged)
             if (players[turn].jailCard) {
                 cout << players[turn].name << ", you have a 'Get Out of Jail Free' card.\n";
                 cout << "Would you like to use it? (y/n): ";
@@ -106,12 +125,10 @@ int main() {
                     players[turn].jail = false;    // Release from jail
                     jailTurns[turn] = 0;          // Reset jail turns
                     cout << players[turn].name << " used their 'Get Out of Jail Free' card and is now out of jail.\n";
-                    // Allow the player to proceed with their turn
                     continue;
                 }
             }
 
-            // If the player is still in jail, present other options
             cout << players[turn].name << " is in jail. You have the following options:\n";
             cout << "1. Pay $50 fine to get out of jail (if balance >= $50).\n";
             cout << "2. Attempt to roll doubles.\n";
@@ -131,7 +148,7 @@ int main() {
                 }
             }
 
-            if (players[turn].jail) { // Still in jail, attempt to roll doubles
+            if (players[turn].jail) {
                 pair<int, int> diceRoll = rollDice();
                 int die1 = diceRoll.first;
                 int die2 = diceRoll.second;
@@ -155,71 +172,56 @@ int main() {
                 }
             }
         }
-
-
-
-
-
-
         else {
             // Handle regular player's turn
-            bool turnComplete = false;
-            while (!turnComplete) {
-                cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice, 'p' to see property ownership, or 'e'/'exit' to quit: \n";
-                cin >> command;
+            cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice or 'e'/'exit' to quit: \n";
+            cin >> command;
 
-                if (command == "roll" || command == "ROLL" || command == "r" || command == "R") {
-                    // Properly store the dice roll values
-                    pair<int, int> diceRoll = rollDice();
-                    int die1 = diceRoll.first;
-                    int die2 = diceRoll.second;
-                    int total = die1 + die2;
+            if (command == "roll" || command == "ROLL" || command == "r" || command == "R") {
+                pair<int, int> diceRoll = rollDice();
+                int die1 = diceRoll.first;
+                int die2 = diceRoll.second;
+                int total = die1 + die2;
 
-                    players[turn].rolls.push_back(total);
-                    cout << "\n" << players[turn].name << " rolled: " << die1 << " + " << die2 << " = " << total << endl;
+                players[turn].rolls.push_back(total);
+                cout << "\n" << players[turn].name << " rolled: " << die1 << " + " << die2 << " = " << total << endl;
 
-                    if (die1 == die2) {
-                        consecutiveDoubles[turn]++;
-                        if (consecutiveDoubles[turn] == 2) {
-                            cout << "You rolled a double two times in a row, go to jail" << endl;
-                            movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns, true);
-                            consecutiveDoubles[turn] = 0;
-                        }
-                        else {
-                            cout << "You rolled a double, roll again" << endl;
-                            movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
-                            continue; // Allow the player to roll again
-                        }
+                if (die1 == die2) {
+                    consecutiveDoubles[turn]++;
+                    if (consecutiveDoubles[turn] == 2) {
+                        cout << "You rolled a double two times in a row, go to jail" << endl;
+                        movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns, true);
+                        consecutiveDoubles[turn] = 0;
                     }
                     else {
-                        consecutiveDoubles[turn] = 0;
+                        cout << "You rolled a double, roll again" << endl;
                         movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
+                        continue;
                     }
-
-					turnComplete = true; // End the player's turn
-                }
-                else if (command == "p" || command == "P") {
-                    displayProperties(players, propertyOwners, properties);
-                }
-                else if (command == "exit" || command == "EXIT" || command == "e" || command == "E") {
-                    cout << "Game Over! Here are the roll histories:\n";
-                    for (const auto& player : players) {
-                        cout << player.name << "'s rolls: ";
-                        for (int roll : player.rolls) {
-                            cout << roll << " ";
-                        }
-                        cout << endl;
-                    }
-                    break;
                 }
                 else {
-                    cout << "Invalid command. Type 'roll' to roll the dice, 'p' to see property ownership or 'exit' to quit.\n";
+                    consecutiveDoubles[turn] = 0;
+                    movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
                 }
+            }
+            else if (command == "exit" || command == "EXIT" || command == "e" || command == "E") {
+                cout << "Game Over! Here are the roll histories:\n";
+                for (const auto& player : players) {
+                    cout << player.name << "'s rolls: ";
+                    for (int roll : player.rolls) {
+                        cout << roll << " ";
+                    }
+                    cout << endl;
+                }
+                break;
+            }
+            else {
+                cout << "Invalid command. Type 'roll' to roll the dice or 'exit' to quit.\n";
             }
         }
 
         // Increment the turn at the end of each player's turn
-        turn = (turn + 1) % numPlayers;
+        turn = (turn + 1) % players.size();
     }
     return 0;
 }
