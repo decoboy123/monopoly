@@ -3,6 +3,8 @@
 #include <vector>
 #include <string>
 #include <map>
+#include <iostream>
+#include "GameStart.h"
 
 using namespace std;
 
@@ -17,14 +19,191 @@ vector<string> properties = { "PASS GO!", "WHITECHAPEL ROAD", "COMMUNITY CHEST",
 vector<int> houses(40, 0);
 vector<int> hotels(40, 0);
 vector<vector<int>> houseRentPrices = {
-    {0}, {10, 30, 90, 160}, {0}, {20, 60, 180, 320}, {0}, {30, 90, 270, 400}, {0}, {30, 90, 270, 400}, {40, 100, 300, 450}, {0},
+    {0}, {10, 30, 90, 160}, {0}, {20, 60, 180, 320}, {0}, {0} ,{30, 90, 270, 400}, {0}, {30, 90, 270, 400}, {40, 100, 300, 450}, {0},
     {50, 150, 450, 625}, {0}, {50, 150, 450, 625}, {60, 180, 500, 700}, {0}, {70, 200, 550, 750}, {0}, {70, 200, 550, 750}, {80, 220, 600, 800}, {0},
     {90, 250, 700, 875}, {0}, {90, 250, 700, 875}, {100, 300, 750, 925}, {0}, {110, 330, 800, 975}, {110, 330, 800, 975}, {0}, {120, 360, 850, 1025}, {0},
-    {130, 390, 900, 1100}, {130, 390, 900, 1100}, {0}, {150, 450, 1000, 1200}, {0}, {175, 500, 1100, 1300}, {0}, {200, 600, 1400, 1700}
+    {130, 390, 900, 1100}, {130, 390, 900, 1100}, {0}, {150, 450, 1000, 1200}, {0}, {0}, {175, 500, 1100, 1300}, {0}, {200, 600, 1400, 1700}
 };
 vector<int> hotelRentPrices = { 0, 250, 0, 450, 0, 550, 0, 550, 600, 0, 750, 0, 750, 900, 0, 950, 0, 950, 1000, 0, 1050, 0, 1050, 1100, 0, 1150, 1150, 0, 1200, 0, 1275, 1275, 0, 1400, 0, 1500, 0, 2000 };
 vector<string> propertyColors = { "", "Brown", "", "Brown", "", "Train Station", "Light Blue", "", "Light Blue", "Light Blue", "", "Pink", "Utility", "Pink", "Pink", "Train Station", "Orange", "", "Orange", "Orange", "", "Red", "", "Red", "Red", "Train Station", "Yellow", "Yellow", "Utility", "Yellow", "", "Green", "Green", "", "Green", "Train Station", "" ,"Dark Blue", "", "Dark Blue"};
 
+void buildHousesAndHotels(int turn, std::vector<Player>& players, std::vector<int>& propertyOwners, std::vector<int>& houses, std::vector<int>& hotels, const std::vector<std::string>& propertyColors, const std::vector<std::string>& properties, const std::vector<std::vector<int>>& houseRentPrices, const std::vector<int>& hotelRentPrices) {
+    std::map<std::string, int> colorCount;
+    std::map<std::string, int> ownedCount;
+
+    // Count the number of properties for each color and how many the player owns
+    for (size_t i = 0; i < properties.size(); ++i) {
+        if (propertyOwners[i] == turn) {
+            ownedCount[propertyColors[i]]++;
+        }
+        colorCount[propertyColors[i]]++;
+    }
+
+    // Check if the player owns all properties of a color
+    bool canBuild = false;
+    for (const auto& color : colorCount) {
+        if (ownedCount[color.first] == color.second) {
+            canBuild = true;
+            break;
+        }
+    }
+
+    // If the player cannot build, display a message and return
+    if (!canBuild) {
+        std::cout << "You cannot build houses or hotels because you do not own all properties of any color group.\n";
+        return;
+    }
+
+    // Check if the player owns all properties of a color
+    for (const auto& color : colorCount) {
+        if (ownedCount[color.first] == color.second) {
+            std::cout << "You own all properties of the " << color.first << " color group!\n";
+
+            // Allow the player to build houses or hotels
+            for (size_t i = 0; i < properties.size(); ++i) {
+                if (propertyColors[i] == color.first) {
+                    std::cout << "Property: " << properties[i] << "\n";
+                    std::cout << "Houses: " << houses[i] << ", Hotels: " << hotels[i] << "\n";
+                    std::cout << "Would you like to build a house or hotel here? (house/hotel/none): ";
+                    std::string choice;
+                    std::cin >> choice;
+
+                    if (choice == "house" && houses[i] < 4) {
+                        if (players[turn].balance >= houseRentPrices[i][houses[i]]) {
+                            players[turn].balance -= houseRentPrices[i][houses[i]];
+                            houses[i]++;
+                            std::cout << "You built a house on " << properties[i] << ".\n";
+                            std::cout << "Your new balance: $" << players[turn].balance << "\n";
+                        }
+                        else {
+                            std::cout << "You don't have enough money to build a house here.\n";
+                        }
+                    }
+                    else if (choice == "hotel" && houses[i] == 4 && hotels[i] < 1) {
+                        if (players[turn].balance >= hotelRentPrices[i]) {
+                            players[turn].balance -= hotelRentPrices[i];
+                            hotels[i]++;
+                            houses[i] = 0; // Replace houses with a hotel
+                            std::cout << "You built a hotel on " << properties[i] << ".\n";
+                            std::cout << "Your new balance: $" << players[turn].balance << "\n";
+                        }
+                        else {
+                            std::cout << "You don't have enough money to build a hotel here.\n";
+                        }
+                    }
+                    else if (choice == "none") {
+                        std::cout << "You chose not to build anything on " << properties[i] << ".\n";
+                    }
+                    else {
+                        std::cout << "Invalid choice or maximum houses/hotels already built.\n";
+                    }
+                }
+            }
+        }
+    }
+}
 
 
-    
+// Function to handle trading between players
+void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const vector<string>& properties, int turn) {
+    char targetIcon;
+    int yourPropertyIndex = -1, theirPropertyIndex = -1;
+    int moneyOffer = 0, moneyRequest = 0;
+
+    cout << "Enter the icon of the player you want to trade with: ";
+    cin >> targetIcon;
+
+    // Find the target player based on the icon
+    int toPlayer = -1;
+    for (int i = 0; i < players.size(); i++) {
+        if (players[i].icon == targetIcon) {
+            toPlayer = i;
+            break;
+        }
+    }
+
+    if (toPlayer == -1) {
+        cout << "No player with the icon '" << targetIcon << "' was found. Trade canceled.\n";
+        return;
+    }
+
+    cout << "Do you want to trade a property for another property? (y/n): ";
+    char propertyTradeChoice;
+    cin >> propertyTradeChoice;
+
+    if (propertyTradeChoice == 'y' || propertyTradeChoice == 'Y') {
+        // Property-for-property trade
+        cout << "Enter the index of the property you want to offer (0-" << properties.size() - 1 << "): ";
+        cin >> yourPropertyIndex;
+
+        if (yourPropertyIndex < 0 || yourPropertyIndex >= properties.size() || propertyOwners[yourPropertyIndex] != turn) {
+            cout << "Invalid property selection or you do not own this property.\n";
+            return;
+        }
+
+        cout << "Enter the index of the property you want from " << players[toPlayer].name << " (0-" << properties.size() - 1 << "): ";
+        cin >> theirPropertyIndex;
+
+        if (theirPropertyIndex < 0 || theirPropertyIndex >= properties.size() || propertyOwners[theirPropertyIndex] != toPlayer) {
+            cout << "Invalid property selection or the target player does not own this property.\n";
+            return;
+        }
+
+        cout << players[toPlayer].name << ", do you accept this trade? (y/n): ";
+        char accept;
+        cin >> accept;
+
+        if (accept == 'y' || accept == 'Y') {
+            // Execute the property-for-property trade
+            propertyOwners[yourPropertyIndex] = toPlayer;
+            propertyOwners[theirPropertyIndex] = turn;
+
+            cout << "Trade completed successfully! You traded " << properties[yourPropertyIndex] << " for " << properties[theirPropertyIndex] << ".\n";
+        }
+        else {
+            cout << "Trade declined.\n";
+        }
+    }
+    else {
+        // Property-for-money trade
+        cout << "Enter the index of the property you want to trade (0-" << properties.size() - 1 << "): ";
+        cin >> yourPropertyIndex;
+
+        if (yourPropertyIndex < 0 || yourPropertyIndex >= properties.size() || propertyOwners[yourPropertyIndex] != turn) {
+            cout << "Invalid property selection or you do not own this property.\n";
+            return;
+        }
+
+        cout << "Enter the amount of money you want to offer (enter 0 if none): ";
+        cin >> moneyOffer;
+
+        // Validate that the player has enough money to offer
+        if (moneyOffer > players[turn].balance) {
+            cout << "You do not have enough money to offer $" << moneyOffer << ". Trade canceled.\n";
+            return;
+        }
+
+        cout << "Enter the amount of money you want in return (enter 0 if none): ";
+        cin >> moneyRequest;
+
+        cout << players[toPlayer].name << ", do you accept this trade? (y/n): ";
+        char accept;
+        cin >> accept;
+
+        if (accept == 'y' || accept == 'Y') {
+            // Execute the trade
+            propertyOwners[yourPropertyIndex] = toPlayer;
+            players[turn].balance -= moneyOffer;
+            players[toPlayer].balance += moneyOffer;
+            players[turn].balance += moneyRequest;
+            players[toPlayer].balance -= moneyRequest;
+
+            cout << "Trade completed successfully!\n";
+        }
+        else {
+            cout << "Trade declined.\n";
+        }
+    }
+}
+
+

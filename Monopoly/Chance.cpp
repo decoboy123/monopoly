@@ -1,5 +1,6 @@
 #include "Chance.h"
 #include "GameStart.h"
+#include "monopoly.h"
 #include <iostream>
 
 using namespace std;
@@ -36,6 +37,7 @@ void drawChanceCard(int playerIndex, std::vector<Player>& players) {
         cout << players[playerIndex].name << " draws a Chance card: Pay poor tax of $15" << '\n';
         // Subtract $15 from player's balance
         players[playerIndex].balance -= 15;
+        freeParkingPot += 15;
         break;
     case 5:
         cout << players[playerIndex].name << " draws a Chance card: Take a trip to Marlebone Station" << '\n';

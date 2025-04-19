@@ -16,7 +16,14 @@ void welcomeMessage() {
     std::cout << "**************************************************************************" << '\n';
 }
 
-void displayProperties(const std::vector<Player>& players, const std::vector<int>& propertyOwners, const std::vector<std::string>& properties, const std::vector<std::string>& propertyColors) {
+void displayProperties(
+    const std::vector<Player>& players,
+    const std::vector<int>& propertyOwners,
+    const std::vector<std::string>& properties,
+    const std::vector<std::string>& propertyColors,
+    const std::vector<int>& houses,
+    const std::vector<int>& hotels
+) {
     // Define the order of color groups as they appear on the board
     std::vector<std::string> colorOrder = {
         "Brown", "Light Blue", "Pink", "Orange", "Red", "Yellow", "Green", "Dark Blue", "Train Stations", "Utilities"
@@ -49,12 +56,25 @@ void displayProperties(const std::vector<Player>& players, const std::vector<int
         if (colorGroups.find(color) != colorGroups.end()) {
             std::cout << "\n" << color << " Properties:\n"; // Group header (color name)
             for (size_t index : colorGroups[color]) {
+                std::cout << "  " << properties[index];
+
+                // Show ownership
                 if (propertyOwners[index] != -1) {
-                    std::cout << "  " << properties[index] << " - owned by " << players[propertyOwners[index]].name << "\n";
+                    std::cout << " - owned by " << players[propertyOwners[index]].name;
                 }
                 else {
-                    std::cout << "  " << properties[index] << " - not owned\n";
+                    std::cout << " - not owned";
                 }
+
+                // Show houses or hotels, if any
+                if (houses[index] > 0) {
+                    std::cout << " (" << houses[index] << " house" << (houses[index] > 1 ? "s" : "") << ")";
+                }
+                else if (hotels[index] > 0) {
+                    std::cout << " (1 hotel)";
+                }
+
+                std::cout << "\n";
             }
         }
     }
@@ -127,11 +147,14 @@ void determinePlayerOrder(std::vector<Player>& players) {
 
 void displayGameRules() {
     std::cout << "***************************MONOPOLY RULES*******************************" << '\n';
-    std::cout << "1. Players take turns to roll two dice and move their token clockwise around the board." << '\n';
-    std::cout << "2. If a player lands on an unowned property, they may buy it from the bank." << '\n';
-    std::cout << "3. If a player lands on a property owned by another player, they must pay rent." << '\n';
-    std::cout << "4. Players can build houses and hotels on their properties to increase rent." << '\n';
-	std::cout << "5. If a player goes bankrupt they're eliminated." << '\n';
-    std::cout << "6. The game continues until only one player remains." << '\n';
-    std::cout << "************************************************************************" << '\n';
+    std::cout << '\n' << "1. Players take turns to roll two dice and move their token clockwise around the board." << '\n';
+	std::cout << '\n' << "2. If a player rolls doubles, they get to roll again. If they roll doubles twice in a row, they go to jail." << '\n';
+	std::cout << '\n' << "3. Players can't buy any properties their first time round the board." << '\n';
+    std::cout << '\n' << "4. If a player lands on an unowned property, they may buy it from the bank." << '\n';
+    std::cout << '\n' << "5. If a player lands on a property owned by another player, they must pay rent." << '\n';
+    std::cout << '\n' << "6. Players can build houses and hotels on their properties to increase rent." << '\n';
+	std::cout << '\n' << "7. Players can trade properties with each other." << '\n';
+	std::cout << '\n' << "8. If a player goes bankrupt they're eliminated." << '\n';
+    std::cout << '\n' << "9. The game continues until only one player remains." << '\n';
+    std::cout << '\n' << "************************************************************************" << '\n';
 }

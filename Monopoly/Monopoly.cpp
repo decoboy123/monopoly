@@ -44,7 +44,7 @@ void choosePlayerIcons(vector<Player>& players) {
     }
 }
 
-
+int freeParkingPot = 0; // Tracks the accumulated money
 
 int main() {
     srand(time(0));
@@ -86,6 +86,12 @@ int main() {
 	std::cout << '\n' << "You can type 'roll' or 'r' at any time to roll the dice." << '\n';
 
 	std::cout << '\n'  << "You can type properties or 'p' at any time to see the properties and ownership." << '\n';
+
+	std::cout << '\n' << "You can type 'build' at any time to build houses or hotels." << '\n';
+
+	std::cout << '\n' << "You can type 'trade' at any time to trade properties." << '\n';
+
+	std::cout << '\n' << "You can type 'pot' at any time to see the Free Parking pot." << '\n';
 
     int turn = 0;
     string command;
@@ -163,6 +169,7 @@ int main() {
             if (command == "pay" || command == "PAY" || command == "p" || command == "P") {
                 if (players[turn].balance >= 50) {
                     players[turn].balance -= 50;
+					freeParkingPot += 50; // Add the fine to the Free Parking pot
                     players[turn].jail = false;
                     jailTurns[turn] = 0;
                     cout << players[turn].name << " paid the fine and is now out of jail.\n";
@@ -198,7 +205,7 @@ int main() {
         }
         else {
             // Handle regular player's turn
-            cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice, 'p' to see properties/ownership or 'e'/'exit' to quit: \n";
+            cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice, 'p' to see properties/ownership, 't' to trade properties, 'b' to build on owned properties, 'pot' to see the contents of the free parking pot or 'e'/'exit' to quit: \n";
             cin >> command;
 
             if (command == "roll" || command == "ROLL" || command == "r" || command == "R") {
@@ -214,23 +221,38 @@ int main() {
                     consecutiveDoubles[turn]++;
                     if (consecutiveDoubles[turn] == 2) {
                         cout << "You rolled a double two times in a row, go to jail" << endl;
-                        movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns, true);
+                        movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns, true, propertyPrices, rentPrices, propertyOwners, properties);
                         consecutiveDoubles[turn] = 0;
                     }
                     else {
                         cout << "You rolled a double, roll again" << endl;
-                        movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
+                        movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns, false, propertyPrices, rentPrices, propertyOwners, properties);
                         continue;
                     }
                 }
                 else {
                     consecutiveDoubles[turn] = 0;
-                    movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
+                    movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns, false, propertyPrices, rentPrices, propertyOwners, properties);
                 }
             }
             else if (command == "properties" || command == "p" || command == "P") {
-                displayProperties(players, propertyOwners, properties, propertyColors);
-                cout << '\n'  << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
+                displayProperties(players, propertyOwners, properties, propertyColors, houses, hotels);
+                cout << '\n' << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
+                continue; // Skip incrementing the turn and return to the player's input
+            }
+            else if (command == "build" || command == "b" || command == "B" || command == "BUILD") {
+                buildHousesAndHotels(turn, players, propertyOwners, houses, hotels, propertyColors, properties, houseRentPrices, hotelRentPrices);
+                cout << '\n' << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
+                continue; // Skip incrementing the turn and return to the player's input
+            }
+            else if (command == "pot" || command == "POT") {
+                cout << "The Free Parking pot currently has $" << freeParkingPot << ".\n";
+				cout << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
+				continue; // Skip incrementing the turn and return to the player's input
+            }
+            else if (command == "trade" || command == "t" || command == "T" || command == "TRADE") {
+                tradeProperties(players, propertyOwners, properties, turn);
+                cout << '\n' << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
                 continue; // Skip incrementing the turn and return to the player's input
             }
             else if (command == "exit" || command == "EXIT" || command == "e" || command == "E") {
@@ -246,11 +268,13 @@ int main() {
             }
             else {
                 cout << "Invalid command. Type 'roll' to roll the dice or 'exit' to quit.\n";
+                continue; // Skip incrementing the turn and return to the player's input
             }
-        }
 
-        // Increment the turn at the end of each player's turn
-        turn = (turn + 1) % players.size();
-    }
-    return 0;
+            // Increment the turn at the end of each player's turn
+            turn = (turn + 1) % players.size();
+		}
+	}
+
+	return 0;
 }

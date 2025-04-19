@@ -5,6 +5,8 @@
 #include <vector>
 #include <string>
 #include <map>
+#include "GameStart.h"
+
 
 //extern tells the compiler that these variables are defined in another file
 
@@ -18,7 +20,8 @@ extern std::vector<std::vector<int>> houseRentPrices;
 extern std::vector<int> hotelRentPrices;
 extern std::vector<std::string> propertyColors;
 
-
+extern void buildHousesAndHotels(int turn, std::vector<Player>& players, std::vector<int>& propertyOwners, std::vector<int>& houses, std::vector<int>& hotels, const std::vector<std::string>& propertyColors, const std::vector<std::string>& properties, const std::vector<std::vector<int>>& houseRentPrices, const std::vector<int>& hotelRentPrices);
+extern void tradeProperties(std::vector<Player>& players, std::vector<int>& propertyOwners, const std::vector<std::string>& properties, int turn);
 
 
 #endif PROPERTIES_H

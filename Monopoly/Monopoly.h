@@ -7,5 +7,6 @@
 
 int main(); 
 
+extern int freeParkingPot;
 
 #endif 
