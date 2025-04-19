@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <ctime>
+#include <map>
 #include "Properties.h"
 
 using namespace std;
@@ -15,8 +16,14 @@ void welcomeMessage() {
     std::cout << "**************************************************************************" << '\n';
 }
 
-void displayProperties(const std::vector<Player>& players, const std::vector<int>& propertyOwners, const std::vector<std::string>& properties) {
-    cout << "Properties and their owners:\n";
+void displayProperties(const std::vector<Player>& players, const std::vector<int>& propertyOwners, const std::vector<std::string>& properties, const std::vector<std::string>& propertyColors) {
+    // Define the order of color groups as they appear on the board
+    std::vector<std::string> colorOrder = {
+        "Brown", "Light Blue", "Pink", "Orange", "Red", "Yellow", "Green", "Dark Blue", "Train Stations", "Utilities"
+    };
+
+    // Group properties by color in board order
+    std::map<std::string, std::vector<size_t>> colorGroups;
     for (size_t i = 0; i < properties.size(); ++i) {
         // Skip non-purchasable spaces
         if (properties[i] == "PASS GO!" || properties[i] == "COMMUNITY CHEST" || properties[i] == "CHANCE" ||
@@ -25,11 +32,30 @@ void displayProperties(const std::vector<Player>& players, const std::vector<int
             continue;
         }
 
-        if (propertyOwners[i] != -1) {
-            cout << properties[i] << " is owned by " << players[propertyOwners[i]].name << "\n";
+        // Special handling for Train Stations and Utilities
+        if (propertyColors[i] == "Train Station") {
+            colorGroups["Train Stations"].push_back(i);
+        }
+        else if (propertyColors[i] == "Utility") {
+            colorGroups["Utilities"].push_back(i);
         }
         else {
-            cout << properties[i] << " is not owned by anyone\n";
+            colorGroups[propertyColors[i]].push_back(i);
+        }
+    }
+
+    // Display properties grouped by color in board order
+    for (const auto& color : colorOrder) {
+        if (colorGroups.find(color) != colorGroups.end()) {
+            std::cout << "\n" << color << " Properties:\n"; // Group header (color name)
+            for (size_t index : colorGroups[color]) {
+                if (propertyOwners[index] != -1) {
+                    std::cout << "  " << properties[index] << " - owned by " << players[propertyOwners[index]].name << "\n";
+                }
+                else {
+                    std::cout << "  " << properties[index] << " - not owned\n";
+                }
+            }
         }
     }
 }

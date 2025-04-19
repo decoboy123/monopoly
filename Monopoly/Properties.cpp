@@ -2,6 +2,7 @@
 #include "Properties.h"
 #include <vector>
 #include <string>
+#include <map>
 
 using namespace std;
 
@@ -22,4 +23,8 @@ vector<vector<int>> houseRentPrices = {
     {130, 390, 900, 1100}, {130, 390, 900, 1100}, {0}, {150, 450, 1000, 1200}, {0}, {175, 500, 1100, 1300}, {0}, {200, 600, 1400, 1700}
 };
 vector<int> hotelRentPrices = { 0, 250, 0, 450, 0, 550, 0, 550, 600, 0, 750, 0, 750, 900, 0, 950, 0, 950, 1000, 0, 1050, 0, 1050, 1100, 0, 1150, 1150, 0, 1200, 0, 1275, 1275, 0, 1400, 0, 1500, 0, 2000 };
-vector<string> propertyColors = { "", "Brown", "", "Brown", "", "", "Light Blue", "", "Light Blue", "Light Blue", "", "Pink", "", "Pink", "Pink", "", "Orange", "", "Orange", "Orange", "", "Red", "", "Red", "Red", "", "Yellow", "Yellow", "", "Yellow", "", "Green", "Green", "", "Green", "", "Dark Blue", "", "Dark Blue", "" };
+vector<string> propertyColors = { "", "Brown", "", "Brown", "", "Train Station", "Light Blue", "", "Light Blue", "Light Blue", "", "Pink", "Utility", "Pink", "Pink", "Train Station", "Orange", "", "Orange", "Orange", "", "Red", "", "Red", "Red", "Train Station", "Yellow", "Yellow", "Utility", "Yellow", "", "Green", "Green", "", "Green", "Train Station", "" ,"Dark Blue", "", "Dark Blue"};
+
+
+
+    

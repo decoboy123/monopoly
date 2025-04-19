@@ -206,7 +206,7 @@ int main() {
                 }
             }
             else if (command == "properties" || command == "p" || command == "P") {
-                displayProperties(players, propertyOwners, properties);
+                displayProperties(players, propertyOwners, properties, propertyColors);
                 cout << '\n'  << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
                 continue; // Skip incrementing the turn and return to the player's input
             }

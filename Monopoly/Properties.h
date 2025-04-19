@@ -4,6 +4,7 @@
 
 #include <vector>
 #include <string>
+#include <map>
 
 //extern tells the compiler that these variables are defined in another file
 

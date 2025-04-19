@@ -55,6 +55,6 @@ int getNumberOfPlayers();
 std::vector<Player> getPlayerNames(int numPlayers); 
 void determinePlayerOrder(std::vector<Player>& players);
 void displayGameRules();
-void displayProperties(const std::vector<Player>& players, const std::vector<int>& propertyOwners, const std::vector<std::string>& properties);
+void displayProperties(const std::vector<Player>& players, const std::vector<int>& propertyOwners, const std::vector<std::string>& properties, const std::vector<std::string>& propertyColors);
 
 #endif // GAMESTART_H
