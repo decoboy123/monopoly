@@ -4,7 +4,7 @@
 #include <ctime>
 #include "Properties.h"
 
-
+using namespace std;
 
 void welcomeMessage() {
     std::cout << "*******************************MONOPOLY***********************************" << '\n';
@@ -18,6 +18,13 @@ void welcomeMessage() {
 void displayProperties(const std::vector<Player>& players, const std::vector<int>& propertyOwners, const std::vector<std::string>& properties) {
     cout << "Properties and their owners:\n";
     for (size_t i = 0; i < properties.size(); ++i) {
+        // Skip non-purchasable spaces
+        if (properties[i] == "PASS GO!" || properties[i] == "COMMUNITY CHEST" || properties[i] == "CHANCE" ||
+            properties[i] == "FREE PARKING" || properties[i] == "JUST VISITING" || properties[i] == "GO TO JAIL" ||
+            properties[i] == "INCOME TAX" || properties[i] == "NATIONAL INSURANCE") {
+            continue;
+        }
+
         if (propertyOwners[i] != -1) {
             cout << properties[i] << " is owned by " << players[propertyOwners[i]].name << "\n";
         }

@@ -12,7 +12,6 @@
 #include "GameStart.h"
 #include "board.h"
 #include "dice.h"
-#include "Properties.cpp"
 #include "Properties.h"
 
 using namespace std;
@@ -82,9 +81,11 @@ int main() {
     // Inform users of their starting balances
     std::cout << '\n' << "You each have: $1500 units in monopoly money to begin!" << '\n';
 
-	std::cout << '\n' << "You can type 'exit' at any time to end the game." << '\n';
+	std::cout << '\n' << "You can type 'exit' or 'e' at any time to end the game." << '\n';
 
+	std::cout << '\n' << "You can type 'roll' or 'r' at any time to roll the dice." << '\n';
 
+	std::cout << '\n'  << "You can type properties or 'p' at any time to see the properties and ownership." << '\n';
 
     int turn = 0;
     string command;
@@ -164,17 +165,17 @@ int main() {
                     if (jailTurns[turn] == 3) {
                         players[turn].jail = false;
                         jailTurns[turn] = 0;
-                        cout << players[turn].name << " has spent 2 turns in jail and is now free.\n";
+                        cout << players[turn].name << " has spent 3 turns in jail and is now free.\n";
                     }
                     else {
-                        cout << "You did not roll doubles. You have 1 more attempt to roll doubles.\n";
+                        cout << "You did not roll doubles. You have another attempt to roll doubles.\n";
                     }
                 }
             }
         }
         else {
             // Handle regular player's turn
-            cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice or 'e'/'exit' to quit: \n";
+            cout << players[turn].name << "'s turn. Type 'r'/'roll' to roll the dice, 'p' to see properties/ownership or 'e'/'exit' to quit: \n";
             cin >> command;
 
             if (command == "roll" || command == "ROLL" || command == "r" || command == "R") {
@@ -203,6 +204,11 @@ int main() {
                     consecutiveDoubles[turn] = 0;
                     movePlayer(turn, players, p1Spot, p2Spot, p3Spot, p4Spot, jailTurns);
                 }
+            }
+            else if (command == "properties" || command == "p" || command == "P") {
+                displayProperties(players, propertyOwners, properties);
+                cout << '\n'  << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
+                continue; // Skip incrementing the turn and return to the player's input
             }
             else if (command == "exit" || command == "EXIT" || command == "e" || command == "E") {
                 cout << "Game Over! Here are the roll histories:\n";

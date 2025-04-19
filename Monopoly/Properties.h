@@ -1,22 +1,21 @@
 #ifndef PROPERTIES_H
 #define PROPERTIES_H
 
-#include "Monopoly.h"
-#include "Gamestart.h"
+
 #include <vector>
-#include <iostream>
+#include <string>
 
-using namespace std;
+//extern tells the compiler that these variables are defined in another file
 
-extern vector<int> propertyOwners;
-extern vector<int> propertyPrices;
-extern vector<int> rentPrices;
-extern vector<string> properties;
-extern std::vector<int> houses; // Number of houses on each property
-extern std::vector<int> hotels; // Number of hotels on each property
-extern std::vector<std::vector<int>> houseRentPrices; // Rent prices with 1 to 4 houses
-extern std::vector<int> hotelRentPrices; // Rent prices with hotels
-extern std::vector<std::string> propertyColors; // Color groups for properties
+extern std::vector<int> propertyOwners;
+extern std::vector<int> propertyPrices;
+extern std::vector<int> rentPrices;
+extern std::vector<std::string> properties;
+extern std::vector<int> houses;
+extern std::vector<int> hotels;
+extern std::vector<std::vector<int>> houseRentPrices;
+extern std::vector<int> hotelRentPrices;
+extern std::vector<std::string> propertyColors;
 
 
 
