@@ -103,6 +103,29 @@ int main() {
             }
             if (players[i].balance <= 0) {
                 cout << players[i].name << " has declared bankruptcy and is out of the game.\n";
+
+
+                // Replace the bankrupt player's symbol with a blank space on their specific board array
+                if (i == 0) { // Player 1
+                    for (int j = 0; j < 40; j++) {
+                        if (p1Spot[j] == players[i].icon) p1Spot[j] = ' ';
+                    }
+                }
+                else if (i == 1) { // Player 2
+                    for (int j = 0; j < 40; j++) {
+                        if (p2Spot[j] == players[i].icon) p2Spot[j] = ' ';
+                    }
+                }
+                else if (i == 2) { // Player 3
+                    for (int j = 0; j < 40; j++) {
+                        if (p3Spot[j] == players[i].icon) p3Spot[j] = ' ';
+                    }
+                }
+                else if (i == 3) { // Player 4
+                    for (int j = 0; j < 40; j++) {
+                        if (p4Spot[j] == players[i].icon) p4Spot[j] = ' ';
+                    }
+                }
                 players.erase(players.begin() + i); // Remove the bankrupt player
                 i--; // Adjust index after removal
             }
