@@ -27,7 +27,13 @@ vector<vector<int>> houseRentPrices = {
 vector<int> hotelRentPrices = { 0, 250, 0, 450, 0, 550, 0, 550, 600, 0, 750, 0, 750, 900, 0, 950, 0, 950, 1000, 0, 1050, 0, 1050, 1100, 0, 1150, 1150, 0, 1200, 0, 1275, 1275, 0, 1400, 0, 1500, 0, 2000 };
 vector<string> propertyColors = { "", "Brown", "", "Brown", "", "Train Station", "Light Blue", "", "Light Blue", "Light Blue", "", "Pink", "Utility", "Pink", "Pink", "Train Station", "Orange", "", "Orange", "Orange", "", "Red", "", "Red", "Red", "Train Station", "Yellow", "Yellow", "Utility", "Yellow", "", "Green", "Green", "", "Green", "Train Station", "" ,"Dark Blue", "", "Dark Blue"};
 
-void buildHousesAndHotels(int turn, std::vector<Player>& players, std::vector<int>& propertyOwners, std::vector<int>& houses, std::vector<int>& hotels, const std::vector<std::string>& propertyColors, const std::vector<std::string>& properties, const std::vector<std::vector<int>>& houseRentPrices, const std::vector<int>& hotelRentPrices) {
+
+vector<int> housePrices = { 0, 50, 0, 50, 0, 0, 50, 0, 50, 50, 0, 100, 0, 100, 100, 0, 100, 0, 100, 100, 0, 150, 0, 150, 150, 0, 150, 150, 0, 150, 0, 200, 200, 0, 200, 0, 0, 200, 0, 200 };
+
+vector<int> hotelPrices = { 0, 250, 0, 450, 0, 200, 550, 0, 550, 600, 0, 750, 0, 750, 900, 0, 950, 0, 950, 1000, 0, 1050, 0, 1050, 1100, 0, 1150, 1150, 0, 1200, 0, 1275, 1275, 0, 1400, 0, 1500, 0, 2000 };
+
+
+void buildHousesAndHotels(int turn, std::vector<Player>& players, std::vector<int>& propertyOwners, std::vector<int>& houses, std::vector<int>& hotels, const std::vector<std::string>& propertyColors, const std::vector<std::string>& properties, const std::vector<int>& housePrices, const std::vector<int>& hotelPrices) {
     std::map<std::string, int> colorCount;
     std::map<std::string, int> ownedCount;
 
@@ -65,12 +71,14 @@ void buildHousesAndHotels(int turn, std::vector<Player>& players, std::vector<in
                     std::cout << "Property: " << properties[i] << "\n";
                     std::cout << "Houses: " << houses[i] << ", Hotels: " << hotels[i] << "\n";
                     std::cout << "Would you like to build a house or hotel here? (house/hotel/none): ";
+					std::cout << "Your current balance: $" << players[turn].balance << "\n";
+					std::cout << "House price for this spot: $" << housePrices[i] << ", Hotel price for this spot: $" << hotelPrices[i] << "\n";
                     std::string choice;
                     std::cin >> choice;
 
                     if (choice == "house" && houses[i] < 4) {
-                        if (players[turn].balance >= houseRentPrices[i][houses[i]]) {
-                            players[turn].balance -= houseRentPrices[i][houses[i]];
+                        if (players[turn].balance >= housePrices[i]) {
+                            players[turn].balance -= housePrices[i]; // Deduct the house price
                             houses[i]++;
                             std::cout << "You built a house on " << properties[i] << ".\n";
                             std::cout << "Your new balance: $" << players[turn].balance << "\n";
@@ -80,8 +88,8 @@ void buildHousesAndHotels(int turn, std::vector<Player>& players, std::vector<in
                         }
                     }
                     else if (choice == "hotel" && houses[i] == 4 && hotels[i] < 1) {
-                        if (players[turn].balance >= hotelRentPrices[i]) {
-                            players[turn].balance -= hotelRentPrices[i];
+                        if (players[turn].balance >= hotelPrices[i]) {
+                            players[turn].balance -= hotelPrices[i]; // Deduct the hotel price
                             hotels[i]++;
                             houses[i] = 0; // Replace houses with a hotel
                             std::cout << "You built a hotel on " << properties[i] << ".\n";

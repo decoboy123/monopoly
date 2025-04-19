@@ -60,7 +60,7 @@ void displayProperties(
 
                 // Show ownership
                 if (propertyOwners[index] != -1) {
-                    std::cout << " - owned by " << players[propertyOwners[index]].name;
+                    std::cout << " - OWNED BY " << players[propertyOwners[index]].name;
                 }
                 else {
                     std::cout << " - not owned";

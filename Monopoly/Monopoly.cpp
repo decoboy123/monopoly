@@ -241,7 +241,7 @@ int main() {
                 continue; // Skip incrementing the turn and return to the player's input
             }
             else if (command == "build" || command == "b" || command == "B" || command == "BUILD") {
-                buildHousesAndHotels(turn, players, propertyOwners, houses, hotels, propertyColors, properties, houseRentPrices, hotelRentPrices);
+                buildHousesAndHotels(turn, players, propertyOwners, houses, hotels, propertyColors, properties, housePrices, hotelPrices);
                 cout << '\n' << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
                 continue; // Skip incrementing the turn and return to the player's input
             }
