@@ -19,8 +19,8 @@ void drawCommunityChestCard(int playerIndex, std::vector<Player>& players){
         cout << players[playerIndex].name << " draws a Community card : Doctor's fees! Pay $50" << '\n';
         players[playerIndex].balance -= 50;
         freeParkingPot += 50;
-        if (players[playerIndex].balance < 0) {
-            cout << "You don't have enough money to pay the fee! You go bankrupt." << endl;
+        if (players[playerIndex].balance < 50) {
+            players[playerIndex].bankrupt = true;
         }
         break;
     case 3:
@@ -42,16 +42,16 @@ void drawCommunityChestCard(int playerIndex, std::vector<Player>& players){
         cout << players[playerIndex].name << " draws a Community card : Pay hospital fees of $100" << '\n';
         players[playerIndex].balance -= 100;
 		freeParkingPot += 100;
-        if (players[playerIndex].balance < 0) {
-            cout << "You don't have enough money to pay the hospital fee! You go bankrupt." << endl;
+        if (players[playerIndex].balance < 100) {
+            players[playerIndex].bankrupt = true;
         }
         break;
     case 7:
         cout << players[playerIndex].name << " draws a Community card : Pay school fees of $150" << '\n';
         players[playerIndex].balance -= 150;
 		freeParkingPot += 150;
-        if (players[playerIndex].balance < 0) {
-            cout << "You don't have enough money to pay the school fees! You go bankrupt." << endl;
+        if (players[playerIndex].balance < 150) {
+         players[playerIndex].bankrupt = true;
         }
         break;
     case 8:

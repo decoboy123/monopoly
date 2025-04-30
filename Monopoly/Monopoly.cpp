@@ -5,7 +5,6 @@
 #include <cstdlib>
 #include <ctime>
 #include <algorithm>
-
 #include "chance.h"
 #include "community_chest.h"
 #include "movePlayer.h"
@@ -107,7 +106,7 @@ int main() {
                 cout << "Congratulations! " << players[i].name << " has won the game of Monopoly!\n";
                 return 0; // End the game
             }
-            if (players[i].balance <= 0) {
+            if (players[i].balance <= 0 || players[i].bankrupt == true) {
                 cout << players[i].name << " has declared bankruptcy and is out of the game.\n";
 
 

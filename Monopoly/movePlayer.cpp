@@ -117,8 +117,8 @@ void movePlayer(int turn, std::vector<Player>& players, char p1Spot[], char p2Sp
         cout << "You must pay $200 in taxes." << endl;
         players[turn].balance -= 200;
         freeParkingPot += 200;
-        if (players[turn].balance < 0) {
-            cout << "You don't have enough money to pay the tax! You go bankrupt." << endl;
+        if (players[turn].balance < 200) {
+         players[turn].bankrupt = true;
         }
         cout << players[turn].name << "'s updated balance: $" << players[turn].balance << endl;
     }
@@ -129,8 +129,8 @@ void movePlayer(int turn, std::vector<Player>& players, char p1Spot[], char p2Sp
         cout << "You must pay $100 in taxes." << endl;
         players[turn].balance -= 100;
         freeParkingPot += 100;
-        if (players[turn].balance < 0) {
-            cout << "You don't have enough money to pay the tax! You go bankrupt." << endl;
+        if (players[turn].balance < 100) {
+			players[turn].bankrupt = true;
         }
         cout << players[turn].name << "'s updated balance: $" << players[turn].balance << endl;
     }
@@ -207,6 +207,9 @@ void movePlayer(int turn, std::vector<Player>& players, char p1Spot[], char p2Sp
 
                     players[turn].balance -= rent;
                     players[owner].balance += rent;
+					if (players[turn].balance < rent) {
+						players[turn].bankrupt = true;
+					}
                     cout << players[turn].name << " landed on " << players[owner].name << "'s property and paid $" << rent << " in rent.\n";
                     cout << players[turn].name << "'s new balance: $" << players[turn].balance << "\n";
                     cout << players[owner].name << "'s new balance: $" << players[owner].balance << "\n";

@@ -44,7 +44,7 @@ public:
 	bool jailCard; // Indicates if the player has a "Get Out of Jail Free" card
 	int lap; // Number of laps completed
 	char icon; // Icon representing the player on the board
-    
+    bool bankrupt;
 	std::vector<std::string> properties; // Properties owned by the player
 
 

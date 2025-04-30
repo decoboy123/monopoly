@@ -23,29 +23,31 @@ void drawChanceCard(int playerIndex, std::vector<Player>& players) {
     case 2:
         cout << players[playerIndex].name << " draws a Chance card: Go back 3 spaces" << '\n';
         // Move player 3 spaces back
-        players[playerIndex].position = (players[playerIndex].position - 3);  
+        players[playerIndex].position = (players[playerIndex].position - 3);
         break;
     case 3:
         cout << players[playerIndex].name << " draws a Chance card: Go directly to Jail! Do not pass Go, do not collect $200" << '\n';
         // Send player to Jail (position 10)
         players[playerIndex].position = 10;
         players[playerIndex].jail = true;
-		
-        
+
+
         break;
     case 4:
         cout << players[playerIndex].name << " draws a Chance card: Pay poor tax of $15" << '\n';
         // Subtract $15 from player's balance
         players[playerIndex].balance -= 15;
         freeParkingPot += 15;
-        break;
+        if (players[playerIndex].balance < 15) {
+            players[playerIndex].bankrupt = true;
+            break;
     case 5:
         cout << players[playerIndex].name << " draws a Chance card: Take a trip to Marlebone Station" << '\n';
         // Move player to Marlebone Station (position 5)
         players[playerIndex].position = 5;
         break;
-    
-        
+
+
     case 6:
         cout << players[playerIndex].name << " draws a Chance card: Your building loan matures! Collect $150" << '\n';
         // Add $150 to the player's balance
@@ -55,6 +57,7 @@ void drawChanceCard(int playerIndex, std::vector<Player>& players) {
     default:
         cout << "Unknown Chance card event!" << endl;
         break;
+        }
+        cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
     }
-     cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
-} 
+}
