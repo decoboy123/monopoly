@@ -191,7 +191,7 @@ int main() {
                 }
                 else {
                     jailTurns[turn]++;
-                    if (jailTurns[turn] == 3) {
+                    if (jailTurns[turn] == 4) {
                         players[turn].jail = false;
                         jailTurns[turn] = 0;
                         cout << players[turn].name << " has spent 3 turns in jail and is now free.\n";
@@ -246,8 +246,8 @@ int main() {
             }
             else if (command == "pot" || command == "POT") {
                 cout << "The Free Parking pot currently has $" << freeParkingPot << ".\n";
-				cout << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
-				continue; // Skip incrementing the turn and return to the player's input
+                cout << "You can now continue your turn. Type 'roll' to roll the dice or 'exit' to quit.\n";
+                continue; // Skip incrementing the turn and return to the player's input
             }
             else if (command == "trade" || command == "t" || command == "T" || command == "TRADE") {
                 tradeProperties(players, propertyOwners, properties, turn);
@@ -267,13 +267,13 @@ int main() {
             }
             else {
                 cout << "Invalid command. Type 'roll' to roll the dice or 'exit' to quit.\n";
-                continue; // Skip incrementing the turn and return to the player's input
             }
+        }
 
             // Increment the turn at the end of each player's turn
             turn = (turn + 1) % players.size();
 		}
-	}
+	
 
 	return 0;
 }
