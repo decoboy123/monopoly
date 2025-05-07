@@ -10,8 +10,8 @@ using namespace std;
 void welcomeMessage() {
     std::cout << "*******************************MONOPOLY***********************************" << '\n';
     std::cout << "                 Welcome! This is our game of Monopoly!               " << '\n';
-	std::cout << "     We recommend you track who owns what property with pen and paper!" << '\n';  
-	std::cout << " We also recommend you keep track of houses and hotel count on properties" << '\n';
+    std::cout << "     We recommend you track who owns what property with pen and paper!" << '\n';
+    std::cout << " We also recommend you keep track of houses and hotel count on properties" << '\n';
     std::cout << "     Please enter the number of players playing today! (2-4):     " << '\n';
     std::cout << "**************************************************************************" << '\n';
 }
@@ -60,7 +60,7 @@ void displayProperties(
 
                 // Show ownership
                 if (propertyOwners[index] != -1) {
-                    std::cout << " - OWNED BY " << players[propertyOwners[index]].name;
+                    std::cout << " - OWNED BY " << players[propertyOwners[index]].getName();
                 }
                 else {
                     std::cout << " - not owned";
@@ -81,15 +81,15 @@ void displayProperties(
 }
 
 int getNumberOfPlayers() {
-    float numPlayers;
+    int numPlayers;
     std::cin >> numPlayers;
     std::cout << '\n';
 
-    while (numPlayers <= 1 || numPlayers >= 5) {
+    while (numPlayers < 2 || numPlayers > 4) {
         std::cout << "No you didn't enter an appropriate input! Try again! Enter the number of people playing between (2-4)" << '\n';
         std::cin >> numPlayers;
         std::cin.clear();
-        std::cin.ignore(1);
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
 
     return numPlayers;
@@ -99,12 +99,14 @@ std::vector<Player> getPlayerNames(int numPlayers) {
     std::vector<Player> players(numPlayers);
 
     for (int i = 0; i < numPlayers; i++) {
+        std::string name;
         std::cout << "Please enter first name of player #" << i + 1 << ": ";
-        std::cin >> players[i].name;
+        std::cin >> name;
+        players[i].setName(name);
     }
 
     for (int i = 0; i < numPlayers; i++) {
-        std::cout << '\n' << "Player " << i + 1 << " is: " << players[i].name << '\n';
+        std::cout << '\n' << "Player " << i + 1 << " is: " << players[i].getName() << '\n';
     }
 
     std::cout << '\n';
@@ -112,49 +114,36 @@ std::vector<Player> getPlayerNames(int numPlayers) {
 }
 
 void determinePlayerOrder(std::vector<Player>& players) {
-    srand(time(0)); // Seed random number generator
+    srand(static_cast<unsigned int>(time(0))); // Seed random number generator
 
     // Roll dice for each player to determine order
     for (auto& player : players) {
-        player.initialRoll = rand() % 6 + 1;
-        std::cout << player.name << " rolled a " << player.initialRoll << " to determine order.\n";
+        int roll = rand() % 6 + 1;
+        player.setInitialRoll(roll);
+        std::cout << player.getName() << " rolled a " << player.getInitialRoll() << " to determine order.\n";
     }
 
     // Sort players based on their initial roll
     std::sort(players.begin(), players.end(), [](const Player& a, const Player& b) {
-        return a.initialRoll > b.initialRoll;
+        return a.getInitialRoll() > b.getInitialRoll();
         });
 
     // Check for ties and re-roll if necessary
     for (size_t i = 0; i < players.size() - 1; ++i) {
-        if (players[i].initialRoll == players[i + 1].initialRoll) {
-            std::cout << players[i].name << " and " << players[i + 1].name << " rolled the same number. Re-rolling...\n";
-            players[i].initialRoll = rand() % 6 + 1;
-            players[i + 1].initialRoll = rand() % 6 + 1;
+        if (players[i].getInitialRoll() == players[i + 1].getInitialRoll()) {
+            std::cout << players[i].getName() << " and " << players[i + 1].getName() << " rolled the same number. Re-rolling...\n";
+            players[i].setInitialRoll(rand() % 6 + 1);
+            players[i + 1].setInitialRoll(rand() % 6 + 1);
             i = -1; // Restart the loop to re-check the order
             std::sort(players.begin(), players.end(), [](const Player& a, const Player& b) {
-                return a.initialRoll > b.initialRoll;
+                return a.getInitialRoll() > b.getInitialRoll();
                 });
         }
     }
 
     std::cout << "\nOrder of play:\n";
     for (const auto& player : players) {
-        std::cout << player.name << " (rolled " << player.initialRoll << ")\n";
+        std::cout << player.getName() << " (rolled " << player.getInitialRoll() << ")\n";
     }
     std::cout << '\n';
-}
-
-void displayGameRules() {
-    std::cout << "***************************MONOPOLY RULES*******************************" << '\n';
-    std::cout << '\n' << "1. Players take turns to roll two dice and move their token clockwise around the board." << '\n';
-	std::cout << '\n' << "2. If a player rolls doubles, they get to roll again. If they roll doubles twice in a row, they go to jail." << '\n';
-	std::cout << '\n' << "3. Players can't buy any properties their first time round the board." << '\n';
-    std::cout << '\n' << "4. If a player lands on an unowned property, they may buy it from the bank." << '\n';
-    std::cout << '\n' << "5. If a player lands on a property owned by another player, they must pay rent." << '\n';
-    std::cout << '\n' << "6. Players can build houses and hotels on their properties to increase rent." << '\n';
-	std::cout << '\n' << "7. Players can trade properties with each other." << '\n';
-	std::cout << '\n' << "8. If a player goes bankrupt they're eliminated." << '\n';
-    std::cout << '\n' << "9. The game continues until only one player remains." << '\n';
-    std::cout << '\n' << "************************************************************************" << '\n';
 }

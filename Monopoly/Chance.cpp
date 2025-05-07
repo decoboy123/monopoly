@@ -6,58 +6,52 @@
 using namespace std;
 
 void drawChanceCard(int playerIndex, std::vector<Player>& players) {
-
-    int event = rand() % 7; //chooses random event from 1-7, can change the 7 if we want to
+    int event = rand() % 7; // Chooses random event from 1-7, can change the 7 if we want to
     switch (event) {
     case 0:
-        cout << players[playerIndex].name << " draws a Chance card: Advance to Go (Collect $200)" << '\n';
+        cout << players[playerIndex].getName() << " draws a Chance card: Advance to Go (Collect $200)" << '\n';
         // Move player to Go (position 0) and collect $200
-        players[playerIndex].position = 0;
-        players[playerIndex].balance += 200;
+        players[playerIndex].setPosition(0);
+        players[playerIndex].setBalance(players[playerIndex].getBalance() + 200);
         break;
     case 1:
-        cout << players[playerIndex].name << " draws a Chance card: Bank pays you a dividend of $50" << '\n';
+        cout << players[playerIndex].getName() << " draws a Chance card: Bank pays you a dividend of $50" << '\n';
         // Add $50 to player's balance
-        players[playerIndex].balance += 50;
+        players[playerIndex].setBalance(players[playerIndex].getBalance() + 50);
         break;
     case 2:
-        cout << players[playerIndex].name << " draws a Chance card: Go back 3 spaces" << '\n';
+        cout << players[playerIndex].getName() << " draws a Chance card: Go back 3 spaces" << '\n';
         // Move player 3 spaces back
-        players[playerIndex].position = (players[playerIndex].position - 3);
+        players[playerIndex].setPosition(players[playerIndex].getPosition() - 3);
         break;
     case 3:
-        cout << players[playerIndex].name << " draws a Chance card: Go directly to Jail! Do not pass Go, do not collect $200" << '\n';
+        cout << players[playerIndex].getName() << " draws a Chance card: Go directly to Jail! Do not pass Go, do not collect $200" << '\n';
         // Send player to Jail (position 10)
-        players[playerIndex].position = 10;
-        players[playerIndex].jail = true;
-
-
+        players[playerIndex].setPosition(10);
+        players[playerIndex].setInJail(true);
         break;
     case 4:
-        cout << players[playerIndex].name << " draws a Chance card: Pay poor tax of $15" << '\n';
+        cout << players[playerIndex].getName() << " draws a Chance card: Pay poor tax of $15" << '\n';
         // Subtract $15 from player's balance
-        players[playerIndex].balance -= 15;
+        players[playerIndex].setBalance(players[playerIndex].getBalance() - 15);
         freeParkingPot += 15;
-        if (players[playerIndex].balance < 15) {
-            players[playerIndex].bankrupt = true;
-            break;
+        if (players[playerIndex].getBalance() < 0) {
+            players[playerIndex].setBankrupt(true);
+        }
+        break;
     case 5:
-        cout << players[playerIndex].name << " draws a Chance card: Take a trip to Marlebone Station" << '\n';
+        cout << players[playerIndex].getName() << " draws a Chance card: Take a trip to Marlebone Station" << '\n';
         // Move player to Marlebone Station (position 5)
-        players[playerIndex].position = 5;
+        players[playerIndex].setPosition(5);
         break;
-
-
     case 6:
-        cout << players[playerIndex].name << " draws a Chance card: Your building loan matures! Collect $150" << '\n';
+        cout << players[playerIndex].getName() << " draws a Chance card: Your building loan matures! Collect $150" << '\n';
         // Add $150 to the player's balance
-        players[playerIndex].balance += 150;
+        players[playerIndex].setBalance(players[playerIndex].getBalance() + 150);
         break;
-
     default:
         cout << "Unknown Chance card event!" << endl;
         break;
-        }
-        cout << players[playerIndex].name << "'s updated balance: $" << players[playerIndex].balance << endl;
     }
+    cout << players[playerIndex].getName() << "'s updated balance: $" << players[playerIndex].getBalance() << endl;
 }

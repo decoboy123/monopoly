@@ -1,10 +1,11 @@
 // Properties.cpp
 #include "Properties.h"
+#include "GameStart.h"
 #include <vector>
 #include <string>
 #include <map>
 #include <iostream>
-#include "GameStart.h"
+
 
 using namespace std;
 
@@ -71,29 +72,29 @@ void buildHousesAndHotels(int turn, std::vector<Player>& players, std::vector<in
                     std::cout << "Property: " << properties[i] << "\n";
                     std::cout << "Houses: " << houses[i] << ", Hotels: " << hotels[i] << "\n";
                     std::cout << "Would you like to build a house or hotel here? (house/hotel/none): ";
-					std::cout << "Your current balance: $" << players[turn].balance << "\n";
+					std::cout << "Your current balance: $" << players[turn].getBalance() << "\n";
 					std::cout << "House price for this spot: $" << housePrices[i] << ", Hotel price for this spot: $" << hotelPrices[i] << "\n";
                     std::string choice;
                     std::cin >> choice;
 
                     if (choice == "house" && houses[i] < 4) {
-                        if (players[turn].balance >= housePrices[i]) {
-                            players[turn].balance -= housePrices[i]; // Deduct the house price
+                        if (players[turn].getBalance() >= housePrices[i]) {
+                            players[turn].setBalance(players[turn].getBalance() - housePrices[i]); // Deduct the house price
                             houses[i]++;
                             std::cout << "You built a house on " << properties[i] << ".\n";
-                            std::cout << "Your new balance: $" << players[turn].balance << "\n";
+                            std::cout << "Your new balance: $" << players[turn].getBalance() << "\n";
                         }
                         else {
                             std::cout << "You don't have enough money to build a house here.\n";
                         }
                     }
                     else if (choice == "hotel" && houses[i] == 4 && hotels[i] < 1) {
-                        if (players[turn].balance >= hotelPrices[i]) {
-                            players[turn].balance -= hotelPrices[i]; // Deduct the hotel price
+                        if (players[turn].getBalance() >= hotelPrices[i]) {
+                            players[turn].setBalance(players[turn].getBalance() - hotelPrices[i]); // Deduct the hotel price
                             hotels[i]++;
                             houses[i] = 0; // Replace houses with a hotel
                             std::cout << "You built a hotel on " << properties[i] << ".\n";
-                            std::cout << "Your new balance: $" << players[turn].balance << "\n";
+                            std::cout << "Your new balance: $" << players[turn].getBalance() << "\n";
                         }
                         else {
                             std::cout << "You don't have enough money to build a hotel here.\n";
@@ -124,7 +125,7 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
     // Find the target player based on the icon
     int toPlayer = -1;
     for (int i = 0; i < players.size(); i++) {
-        if (players[i].icon == targetIcon) {
+        if (players[i].getIcon() == targetIcon) { // Use the getter for icon
             toPlayer = i;
             break;
         }
@@ -149,7 +150,7 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
             return;
         }
 
-        cout << "Enter the index of the property you want from " << players[toPlayer].name << " (0-" << properties.size() - 1 << "): ";
+        cout << "Enter the index of the property you want from " << players[toPlayer].getName() << " (0-" << properties.size() - 1 << "): "; // Use the getter for name
         cin >> theirPropertyIndex;
 
         if (theirPropertyIndex < 0 || theirPropertyIndex >= properties.size() || propertyOwners[theirPropertyIndex] != toPlayer) {
@@ -157,7 +158,7 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
             return;
         }
 
-        cout << players[toPlayer].name << ", do you accept this trade? (y/n): ";
+        cout << players[toPlayer].getName() << ", do you accept this trade? (y/n): "; // Use the getter for name
         char accept;
         cin >> accept;
 
@@ -186,7 +187,7 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
         cin >> moneyOffer;
 
         // Validate that the player has enough money to offer
-        if (moneyOffer > players[turn].balance) {
+        if (moneyOffer > players[turn].getBalance()) { // Use the getter for balance
             cout << "You do not have enough money to offer $" << moneyOffer << ". Trade canceled.\n";
             return;
         }
@@ -194,17 +195,17 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
         cout << "Enter the amount of money you want in return (enter 0 if none): ";
         cin >> moneyRequest;
 
-        cout << players[toPlayer].name << ", do you accept this trade? (y/n): ";
+        cout << players[toPlayer].getName() << ", do you accept this trade? (y/n): "; // Use the getter for name
         char accept;
         cin >> accept;
 
         if (accept == 'y' || accept == 'Y') {
             // Execute the trade
             propertyOwners[yourPropertyIndex] = toPlayer;
-            players[turn].balance -= moneyOffer;
-            players[toPlayer].balance += moneyOffer;
-            players[turn].balance += moneyRequest;
-            players[toPlayer].balance -= moneyRequest;
+            players[turn].setBalance(players[turn].getBalance() - moneyOffer); // Use the setter for balance
+            players[toPlayer].setBalance(players[toPlayer].getBalance() + moneyOffer); // Use the setter for balance
+            players[turn].setBalance(players[turn].getBalance() + moneyRequest); // Use the setter for balance
+            players[toPlayer].setBalance(players[toPlayer].getBalance() - moneyRequest); // Use the setter for balance
 
             cout << "Trade completed successfully!\n";
         }
@@ -214,4 +215,58 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
     }
 }
 
+void sellPropertyToBoard(Player& player, int playerID, std::vector<int>& propertyOwners, std::vector<int>& propertyPrices, const std::vector<std::string>& properties) {
+    cout << player.getName() << ", here are your properties available for sale:\n";
 
+    // Display the player's owned properties
+    std::vector<int> ownedProperties;
+    for (int i = 0; i < propertyOwners.size(); i++) {
+        if (propertyOwners[i] == playerID) { // Compare with player ID
+            ownedProperties.push_back(i);
+            cout << i << ": " << properties[i] << " (Value: $" << propertyPrices[i] << ", Sale Price: $" << propertyPrices[i] / 2 << ")\n";
+        }
+    }
+
+    if (ownedProperties.empty()) {
+        cout << "You don't own any properties to sell.\n";
+        return;
+    }
+
+    int totalFundsRaised = 0;
+    while (true) {
+        int propertyIndex;
+        cout << "Enter the index of the property you want to sell (or -1 to stop selling): ";
+        cin >> propertyIndex;
+
+        // Validate the input
+        if (propertyIndex == -1) {
+            cout << "You chose to stop selling properties.\n";
+            break;
+        }
+
+        if (std::find(ownedProperties.begin(), ownedProperties.end(), propertyIndex) == ownedProperties.end()) {
+            cout << "Invalid property selection. Please choose a property you own.\n";
+            continue;
+        }
+
+        // Process the sale
+        int salePrice = propertyPrices[propertyIndex] / 2; // Sell for half the price
+        propertyOwners[propertyIndex] = -1; // Reset ownership to indicate the bank owns it
+        player.setBalance(player.getBalance() + salePrice); // Add the sale price to the player's balance
+        totalFundsRaised += salePrice;
+
+        cout << "You sold " << properties[propertyIndex] << " for $" << salePrice << ".\n";
+        cout << "Your new balance is $" << player.getBalance() << ".\n";
+
+        // Remove the sold property from the list of owned properties
+        ownedProperties.erase(std::remove(ownedProperties.begin(), ownedProperties.end(), propertyIndex), ownedProperties.end());
+
+        // Check if the player has no more properties to sell
+        if (ownedProperties.empty()) {
+            cout << "You have no more properties to sell.\n";
+            break;
+        }
+    }
+
+    cout << "Total funds raised from selling properties: $" << totalFundsRaised << ".\n";
+}

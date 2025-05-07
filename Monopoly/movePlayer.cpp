@@ -13,27 +13,27 @@ using namespace std;
 void movePlayer(int turn, std::vector<Player>& players, char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[], std::vector<int>& jailTurns, bool goToJail, const std::vector<int>& propertyPrices, const std::vector<int>& rentPrices, std::vector<int>& propertyOwners, const std::vector<std::string>& properties) {
     // Reset player's old spot when they move spaces
     switch (turn) {
-    case 0: p1Spot[players[turn].position] = ' '; break;
-    case 1: p2Spot[players[turn].position] = ' '; break;
-    case 2: p3Spot[players[turn].position] = ' '; break;
-    case 3: p4Spot[players[turn].position] = ' '; break;
+    case 0: p1Spot[players[turn].getPosition()] = ' '; break;
+    case 1: p2Spot[players[turn].getPosition()] = ' '; break;
+    case 2: p3Spot[players[turn].getPosition()] = ' '; break;
+    case 3: p4Spot[players[turn].getPosition()] = ' '; break;
     }
 
     // Track the player's previous position
-    int previousPosition = players[turn].position;
+    int previousPosition = players[turn].getPosition();
 
     // Update player position on board
     if (goToJail) {
-        players[turn].position = 10; // Jail position
-        players[turn].jail = true;  // Set jail status to true
-        cout << players[turn].name << " has been sent to jail!\n";
+        players[turn].setPosition(10); // Jail position
+        players[turn].setInJail(true);  // Set jail status to true
+        cout << players[turn].getName() << " has been sent to jail!\n";
 
         // Display the player's character in the "Go to Jail" space
         switch (turn) {
-        case 0: p1Spot[10] = players[turn].icon; break;
-        case 1: p2Spot[10] = players[turn].icon; break;
-        case 2: p3Spot[10] = players[turn].icon; break;
-        case 3: p4Spot[10] = players[turn].icon; break;
+        case 0: p1Spot[10] = players[turn].getIcon(); break;
+        case 1: p2Spot[10] = players[turn].getIcon(); break;
+        case 2: p3Spot[10] = players[turn].getIcon(); break;
+        case 3: p4Spot[10] = players[turn].getIcon(); break;
         }
 
         // Initialize jailTurns to 1 so options are presented on the next turn
@@ -41,178 +41,194 @@ void movePlayer(int turn, std::vector<Player>& players, char p1Spot[], char p2Sp
         return; // End the player's turn immediately
     }
     else {
-        players[turn].position = (players[turn].position + players[turn].rolls.back()) % 40;
+        players[turn].setPosition((players[turn].getPosition() + players[turn].getRolls().back()) % 40);
 
         // Check if the player lands on the "Go to Jail" space
-        if (players[turn].position == 30) {
-            cout << players[turn].name << " landed on the 'Go to Jail' space!" << endl;
-            players[turn].jail = true;  // Set jail status to true
-            players[turn].position = 10; // Move player to Jail position
+        if (players[turn].getPosition() == 30) {
+            cout << players[turn].getName() << " landed on the 'Go to Jail' space!" << endl;
+            players[turn].setInJail(true);  // Set jail status to true
+            players[turn].setPosition(10); // Move player to Jail position
 
             // Display the player's character in the "Go to Jail" space
             switch (turn) {
-            case 0: p1Spot[10] = players[turn].icon; break;
-            case 1: p2Spot[10] = players[turn].icon; break;
-            case 2: p3Spot[10] = players[turn].icon; break;
-            case 3: p4Spot[10] = players[turn].icon; break;
+            case 0: p1Spot[10] = players[turn].getIcon(); break;
+            case 1: p2Spot[10] = players[turn].getIcon(); break;
+            case 2: p3Spot[10] = players[turn].getIcon(); break;
+            case 3: p4Spot[10] = players[turn].getIcon(); break;
             }
 
             // Initialize jailTurns to 1 so options are presented on the next turn
             jailTurns[turn] = 1;
-            cout << players[turn].name << " is now in jail.\n";
+            cout << players[turn].getName() << " is now in jail.\n";
             return; // End the player's turn immediately
         }
         else {
-            players[turn].jail = false; // Player is not in jail
+            players[turn].setInJail(false); // Player is not in jail
         }
     }
 
     // Check if the player has passed "Go"
-    if (previousPosition > players[turn].position) {
-        players[turn].balance += 200;
-        cout << players[turn].name << " passed 'Go' and collected $200!\n";
-        cout << players[turn].name << "'s updated balance: $" << players[turn].balance << endl;
+    if (previousPosition > players[turn].getPosition()) {
+        players[turn].setBalance(players[turn].getBalance() + 200);
+        cout << players[turn].getName() << " passed 'Go' and collected $200!\n";
+        cout << players[turn].getName() << "'s updated balance: $" << players[turn].getBalance() << endl;
     }
-    if (players[turn].position == 0) {
-        players[turn].lap++;
+    if (players[turn].getPosition() == 0) {
+        players[turn].incrementLap();
     }
 
     // Check if the player has landed on a Community Chest space
-    if (players[turn].position == 2 || players[turn].position == 17 || players[turn].position == 33) {
-        cout << players[turn].name << " landed on a Community Chest space!" << endl;
+    if (players[turn].getPosition() == 2 || players[turn].getPosition() == 17 || players[turn].getPosition() == 33) {
+        cout << players[turn].getName() << " landed on a Community Chest space!" << endl;
         drawCommunityChestCard(turn, players);
-        if (players[turn].jailCard) {
-            cout << players[turn].name << " has a 'Get Out of Jail Free' card!" << endl;
+        if (players[turn].hasJailCard()) {
+            cout << players[turn].getName() << " has a 'Get Out of Jail Free' card!" << endl;
             cout << "You can use this card to get out of jail at any time." << endl;
         }
-
     }
 
     // Check if the player has landed on a Chance space
-    if (players[turn].position == 7 || players[turn].position == 22 || players[turn].position == 36) {
-        cout << players[turn].name << " landed on a Chance space!" << endl;
+    if (players[turn].getPosition() == 7 || players[turn].getPosition() == 22 || players[turn].getPosition() == 36) {
+        cout << players[turn].getName() << " landed on a Chance space!" << endl;
         drawChanceCard(turn, players);
-        if (players[turn].jailCard) {
-            cout << players[turn].name << " has a 'Get Out of Jail Free' card!" << endl;
+        if (players[turn].hasJailCard()) {
+            cout << players[turn].getName() << " has a 'Get Out of Jail Free' card!" << endl;
             cout << "You can use this card to get out of jail at any time." << endl;
         }
     }
 
-	//Check if the player has landed on Free Parking space
-    if (players[turn].position == 20) { 
-    cout << players[turn].name << " landed on Free Parking!\n";
-    if (freeParkingPot > 0) {
-        cout << players[turn].name << " collects $" << freeParkingPot << " from the Free Parking pot!\n";
-        players[turn].balance += freeParkingPot; // Add the pot to the player's balance
-        freeParkingPot = 0; // Reset the pot
-		cout << players[turn].name << "'s updated balance: $" << players[turn].balance << endl;
-    } else {
-        cout << "The Free Parking pot is empty... for now.\n";
+    // Check if the player has landed on Free Parking space
+    if (players[turn].getPosition() == 20) { 
+        cout << players[turn].getName() << " landed on Free Parking!\n";
+        if (freeParkingPot > 0) {
+            cout << players[turn].getName() << " collects $" << freeParkingPot << " from the Free Parking pot!\n";
+            players[turn].setBalance(players[turn].getBalance() + freeParkingPot); // Add the pot to the player's balance
+            freeParkingPot = 0; // Reset the pot
+            cout << players[turn].getName() << "'s updated balance: $" << players[turn].getBalance() << endl;
+        } else {
+            cout << "The Free Parking pot is empty... for now.\n";
+        }
     }
-}
 
     // Check if the player has landed on an Income Tax space
-    if (players[turn].position == 4) { //Income Tax Initiated for position on the board
-        cout << players[turn].name << " landed on Income Tax!" << endl;
+    if (players[turn].getPosition() == 4) { // Income Tax Initiated for position on the board
+        cout << players[turn].getName() << " landed on Income Tax!" << endl;
         cout << "You must pay $200 in taxes." << endl;
-        players[turn].balance -= 200;
+        players[turn].setBalance(players[turn].getBalance() - 200);
         freeParkingPot += 200;
-        if (players[turn].balance < 200) {
-         players[turn].bankrupt = true;
+        if (players[turn].getBalance() < 0) {
+            players[turn].setBankrupt(true);
         }
-        cout << players[turn].name << "'s updated balance: $" << players[turn].balance << endl;
+        cout << players[turn].getName() << "'s updated balance: $" << players[turn].getBalance() << endl;
     }
 
     // Check if the player has landed on a Super Tax space
-    if (players[turn].position == 38) { //Super Tax Initiated for position on the board
-        cout << players[turn].name << " landed on Super Tax!" << endl;
+    if (players[turn].getPosition() == 38) { // Super Tax Initiated for position on the board
+        cout << players[turn].getName() << " landed on Super Tax!" << endl;
         cout << "You must pay $100 in taxes." << endl;
-        players[turn].balance -= 100;
+        players[turn].setBalance(players[turn].getBalance() - 100);
         freeParkingPot += 100;
-        if (players[turn].balance < 100) {
-			players[turn].bankrupt = true;
+        if (players[turn].getBalance() < 0) {
+            players[turn].setBankrupt(true);
         }
-        cout << players[turn].name << "'s updated balance: $" << players[turn].balance << endl;
+        cout << players[turn].getName() << "'s updated balance: $" << players[turn].getBalance() << endl;
     }
 
     // New player position
     switch (turn) {
-    case 0: p1Spot[players[turn].position] = players[turn].icon; break;
-    case 1: p2Spot[players[turn].position] = players[turn].icon; break;
-    case 2: p3Spot[players[turn].position] = players[turn].icon; break;
-    case 3: p4Spot[players[turn].position] = players[turn].icon; break;
+    case 0: p1Spot[players[turn].getPosition()] = players[turn].getIcon(); break;
+    case 1: p2Spot[players[turn].getPosition()] = players[turn].getIcon(); break;
+    case 2: p3Spot[players[turn].getPosition()] = players[turn].getIcon(); break;
+    case 3: p4Spot[players[turn].getPosition()] = players[turn].getIcon(); break;
     }
 
     // Check if the player has completed at least one round
-    if (previousPosition > players[turn].position) {
-        players[turn].lap++;
+    if (previousPosition > players[turn].getPosition()) {
+        players[turn].incrementLap();
     }
 
     // Check if the player landed on a property
-    if (players[turn].position < propertyPrices.size()) {
+    if (players[turn].getPosition() < propertyPrices.size()) {
         // Exclude special spots
-        if (players[turn].position != 0 && players[turn].position != 2 && players[turn].position != 4 &&
-            players[turn].position != 7 && players[turn].position != 10 && players[turn].position != 17 &&
-            players[turn].position != 20 && players[turn].position != 22 && players[turn].position != 30 &&
-            players[turn].position != 33 && players[turn].position != 36 && players[turn].position != 38) {
+        if (players[turn].getPosition() != 0 && players[turn].getPosition() != 2 && players[turn].getPosition() != 4 &&
+            players[turn].getPosition() != 7 && players[turn].getPosition() != 10 && players[turn].getPosition() != 17 &&
+            players[turn].getPosition() != 20 && players[turn].getPosition() != 22 && players[turn].getPosition() != 30 &&
+            players[turn].getPosition() != 33 && players[turn].getPosition() != 36 && players[turn].getPosition() != 38) {
 
-            if (propertyPrices[players[turn].position] > 0) {
-                int owner = propertyOwners[players[turn].position];
+            if (propertyPrices[players[turn].getPosition()] > 0) {
+                int owner = propertyOwners[players[turn].getPosition()];
                 if (owner == -1) {
                     // Property is not owned
-                    if (players[turn].lap > 0) {
-                        cout << players[turn].name << " landed on " << properties[players[turn].position] << "!. Would you like to buy it for $" << propertyPrices[players[turn].position] << " ? (y / n) : \n ";
-						cout << "Your current balance: $" << players[turn].balance << "\n";
+                    if (players[turn].getLap() > 0) { // Use getter for lap
+                        cout << players[turn].getName() << " landed on " << properties[players[turn].getPosition()]
+                            << "! Would you like to buy it for $" << propertyPrices[players[turn].getPosition()] << "? (y / n): \n";
+                        cout << "Your current balance: $" << players[turn].getBalance() << "\n"; // Use getter for balance
                         string buyProperty;
                         cin >> buyProperty;
-						
+
                         if (buyProperty == "y" || buyProperty == "Y" || buyProperty == "YES" || buyProperty == "yes") {
-                            if (players[turn].balance >= propertyPrices[players[turn].position]) {
-                                players[turn].balance -= propertyPrices[players[turn].position];
-                                propertyOwners[players[turn].position] = turn;
-                                cout << players[turn].name << " bought the property for $" << propertyPrices[players[turn].position] << ".\n";
-								cout << players[turn].name << "'s new balance: $" << players[turn].balance << "\n";
+                            if (players[turn].getBalance() >= propertyPrices[players[turn].getPosition()]) { // Use getter for balance and position
+                                players[turn].setBalance(players[turn].getBalance() - propertyPrices[players[turn].getPosition()]); // Use setter for balance
+                                propertyOwners[players[turn].getPosition()] = turn; // Use getter for position
+                                cout << players[turn].getName() << " bought the property for $"
+                                    << propertyPrices[players[turn].getPosition()] << ".\n";
+                                cout << players[turn].getName() << "'s new balance: $" << players[turn].getBalance() << "\n";
                             }
-							else if (players[turn].balance < propertyPrices[players[turn].position]) {
-								cout << "You don't have enough money to buy this property! You need $" << propertyPrices[players[turn].position] << " to buy it.\n";
-							}
+                            else {
+                                cout << "You don't have enough money to buy this property! You need $"
+                                    << propertyPrices[players[turn].getPosition()] << " to buy it.\n";
+                            }
                         }
-						if (buyProperty == "n" || buyProperty == "N" || buyProperty == "NO" || buyProperty == "no") {
-							cout << players[turn].name << " chose not to buy the property.\n";
-						}
+                        else if (buyProperty == "n" || buyProperty == "N" || buyProperty == "NO" || buyProperty == "no") {
+                            cout << players[turn].getName() << " chose not to buy the property.\n";
+                        }
                     }
                 }
                 else if (owner != turn) {
                     // Property is owned by another player
-                    int rent = rentPrices[players[turn].position];
+                    int rent = rentPrices[players[turn].getPosition()]; // Use getter for position
 
                     // Check for houses or hotels
-                    if (hotels[players[turn].position] > 0) {
-                        rent = hotelRentPrices[players[turn].position];
+                    if (hotels[players[turn].getPosition()] > 0) { // Use getter for position
+                        rent = hotelRentPrices[players[turn].getPosition()]; // Use getter for position
                     }
-                    else if (houses[players[turn].position] > 0) {
-                        rent = houseRentPrices[players[turn].position][houses[players[turn].position] - 1];
+                    else if (houses[players[turn].getPosition()] > 0) { // Use getter for position
+                        rent = houseRentPrices[players[turn].getPosition()][houses[players[turn].getPosition()] - 1]; // Use getter for position
                     }
 
-                    // Check if the property is a train station
-                    if (propertyColors[players[turn].position] == "Train Station") {
-                        int trainStationCount = 0;
-                        for (size_t i = 0; i < propertyColors.size(); ++i) {
+                    if (propertyColors[players[turn].getPosition()] == "Train Station") {
+                        int trainStationsOwned = 0;
+
+                        // Count the number of train stations owned by the property's owner
+                        for (size_t i = 0; i < propertyOwners.size(); ++i) {
                             if (propertyColors[i] == "Train Station" && propertyOwners[i] == owner) {
-                                trainStationCount++;
+                                trainStationsOwned++;
                             }
                         }
-                        rent *= trainStationCount; // Rent increases based on the number of train stations owned
+
+                        // Adjust rent based on the number of train stations owned
+                        switch (trainStationsOwned) {
+                        case 1: rent = 25; break;  // Rent for 1 train station
+                        case 2: rent = 50; break;  // Rent for 2 train stations
+                        case 3: rent = 100; break; // Rent for 3 train stations
+                        case 4: rent = 200; break; // Rent for 4 train stations
+                        default: rent = 0; break;  // No train stations owned
+                        }
                     }
 
-                    players[turn].balance -= rent;
-                    players[owner].balance += rent;
-					if (players[turn].balance < rent) {
-						players[turn].bankrupt = true;
-					}
-                    cout << players[turn].name << " landed on " << players[owner].name << "'s property and paid $" << rent << " in rent.\n";
-                    cout << players[turn].name << "'s new balance: $" << players[turn].balance << "\n";
-                    cout << players[owner].name << "'s new balance: $" << players[owner].balance << "\n";
+                    players[turn].setBalance(players[turn].getBalance() - rent); // Use getter and setter for balance
+                    players[owner].setBalance(players[owner].getBalance() + rent); // Use getter and setter for balance
+
+                    if (players[turn].getBalance() < rent) { // Use getter for balance
+                        cout << players[turn].getName() << " cannot afford the rent and is bankrupt!\n";
+                        players[turn].setBankrupt(true); // Use setter for bankrupt status
+                    }
+                    else {
+                        cout << players[turn].getName() << " paid $" << rent << " in rent to "
+                            << players[owner].getName() << ".\n";
+                        cout << players[turn].getName() << "'s updated balance: $" << players[turn].getBalance() << "\n";
+                        cout << players[owner].getName() << "'s updated balance: $" << players[owner].getBalance() << "\n";
+                    }
                 }
             }
         }
