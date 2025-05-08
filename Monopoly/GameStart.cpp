@@ -4,6 +4,9 @@
 #include <ctime>
 #include <map>
 #include "Properties.h"
+#include "movePlayer.h"
+#include "playerTurn.h"
+
 
 using namespace std;
 

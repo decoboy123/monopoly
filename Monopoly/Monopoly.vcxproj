@@ -135,6 +135,7 @@
     <ClCompile Include="jailSystem.cpp" />
     <ClCompile Include="Monopoly.cpp" />
     <ClCompile Include="movePlayer.cpp" />
+    <ClCompile Include="playerTurn.cpp" />
     <ClCompile Include="Properties.cpp" />
     <ClCompile Include="Rules.cpp" />
   </ItemGroup>
@@ -147,6 +148,7 @@
     <ClInclude Include="jailSystem.h" />
     <ClInclude Include="Monopoly.h" />
     <ClInclude Include="movePlayer.h" />
+    <ClInclude Include="playerTurn.h" />
     <ClInclude Include="Properties.h" />
     <ClInclude Include="Rules.h" />
   </ItemGroup>
