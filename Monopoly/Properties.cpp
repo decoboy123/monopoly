@@ -233,7 +233,7 @@ void sellPropertyToBoard(Player& player, int playerID, std::vector<int>& propert
     }
 
     int totalFundsRaised = 0;
-    while (true) {
+    while (player.getBalance() < 0) { // Stop selling if the player recovers
         int propertyIndex;
         cout << "Enter the index of the property you want to sell (or -1 to stop selling): ";
         cin >> propertyIndex;
@@ -264,6 +264,12 @@ void sellPropertyToBoard(Player& player, int playerID, std::vector<int>& propert
         // Check if the player has no more properties to sell
         if (ownedProperties.empty()) {
             cout << "You have no more properties to sell.\n";
+            break;
+        }
+
+        // Stop selling if the player recovers
+        if (player.getBalance() >= 0) {
+            cout << "You have recovered from bankruptcy! No need to sell more properties.\n";
             break;
         }
     }

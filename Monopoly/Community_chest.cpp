@@ -10,7 +10,7 @@ void drawCommunityChestCard(int playerIndex, std::vector<Player>& players) {
     int event = rand() % 11; // Chooses random event from 1-11, can change the 12 if we want to
     switch (event) {
     case 0:
-        // Empty case for potential future use
+        cout << players[playerIndex].getName() << " draws a Community card: No effect this time!" << '\n';
         break;
     case 1:
         cout << players[playerIndex].getName() << " draws a Community card: Bank error in your favor! Collect $200" << '\n';
@@ -65,9 +65,7 @@ void drawCommunityChestCard(int playerIndex, std::vector<Player>& players) {
         cout << players[playerIndex].getName() << " draws a Community card: You inherit $100" << '\n';
         players[playerIndex].setBalance(players[playerIndex].getBalance() + 100);
         break;
-    default:
-        cout << "Unknown Community card event!" << endl;
-        break;
+   
     }
     cout << players[playerIndex].getName() << "'s updated balance: $" << players[playerIndex].getBalance() << endl;
 }

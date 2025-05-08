@@ -7,6 +7,20 @@
 
 using namespace std;
 
+void choosePlayerIcons(vector<Player>& players) {
+    char icon;
+    for (int i = 0; i < players.size(); i++) {
+        cout << players[i].getName() << ", please choose an icon for your player:" << endl;
+        cout << "Enter a single character (e.g., X, O, #, @): ";
+        cin >> icon;
+
+        // Store the icon in the player's icon field
+        players[i].setIcon(icon); // Use setter for icon
+
+        cout << players[i].getName() << "'s icon is now: " << players[i].getIcon() << endl << endl;
+    }
+}
+
 void welcomeMessage() {
     std::cout << "*******************************MONOPOLY***********************************" << '\n';
     std::cout << "                 Welcome! This is our game of Monopoly!               " << '\n';

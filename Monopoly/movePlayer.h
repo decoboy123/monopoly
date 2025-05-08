@@ -23,4 +23,8 @@ void movePlayer(
     const std::vector<std::string>& properties // Corrected type
 );
 
+void sendPlayerToJail(Player& player, std::vector<int>& jailTurns, int playerIndex);
+
+std::pair<int, int> rollDice();
+
 #endif MOVEPLAYER_H

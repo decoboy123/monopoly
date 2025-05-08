@@ -235,5 +235,16 @@ void movePlayer(int turn, std::vector<Player>& players, char p1Spot[], char p2Sp
     }
 }
 
+void sendPlayerToJail(Player& player, vector<int>& jailTurns, int playerIndex) {
+    cout << player.getName() << " has been sent directly to jail!\n";
+    player.setInJail(true); // Use setter for jail status
+    jailTurns[playerIndex] = 0; // Reset jail turns
+    player.setPosition(10); // Move the player to the jail position on the board
+}
+
+pair<int, int> rollDice() {
+    return make_pair(rand() % 6 + 1, rand() % 6 + 1);
+}
+
 
 

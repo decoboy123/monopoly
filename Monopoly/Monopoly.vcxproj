@@ -132,6 +132,7 @@
     <ClCompile Include="Community_chest.cpp" />
     <ClCompile Include="Endgame.cpp" />
     <ClCompile Include="GameStart.cpp" />
+    <ClCompile Include="jailSystem.cpp" />
     <ClCompile Include="Monopoly.cpp" />
     <ClCompile Include="movePlayer.cpp" />
     <ClCompile Include="Properties.cpp" />
@@ -143,6 +144,7 @@
     <ClInclude Include="Community_chest.h" />
     <ClInclude Include="Endgame.h" />
     <ClInclude Include="GameStart.h" />
+    <ClInclude Include="jailSystem.h" />
     <ClInclude Include="Monopoly.h" />
     <ClInclude Include="movePlayer.h" />
     <ClInclude Include="Properties.h" />

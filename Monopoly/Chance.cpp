@@ -49,9 +49,7 @@ void drawChanceCard(int playerIndex, std::vector<Player>& players) {
         // Add $150 to the player's balance
         players[playerIndex].setBalance(players[playerIndex].getBalance() + 150);
         break;
-    default:
-        cout << "Unknown Chance card event!" << endl;
-        break;
+    
     }
     cout << players[playerIndex].getName() << "'s updated balance: $" << players[playerIndex].getBalance() << endl;
 }
