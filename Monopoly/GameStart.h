@@ -24,10 +24,7 @@ public:
         : name("Unnamed"), initialRoll(0), position(0), balance(1500.0f),
         jail(false), jailCard(false), lap(0), icon(' '), bankrupt(false) {}
 
-    // Parameterized constructor
-    Player(const std::string& playerName, char playerIcon)
-        : name(playerName), initialRoll(0), position(0), balance(1500.0f),
-        jail(false), jailCard(false), lap(0), icon(playerIcon), bankrupt(false) {}
+   
 
     // Getters
     std::string getName() const { return name; }

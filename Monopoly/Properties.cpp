@@ -220,16 +220,15 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
             // Execute the trade
             propertyOwners[yourPropertyIndex] = toPlayer;
             players[turn].setBalance(players[turn].getBalance() - moneyOffer); // Use the setter for balance
-            players[toPlayer].setBalance(players[toPlayer].getBalance() + moneyOffer); // Use the setter for balance
-            players[turn].setBalance(players[turn].getBalance() + moneyRequest); // Use the setter for balance
-            players[toPlayer].setBalance(players[toPlayer].getBalance() - moneyRequest); // Use the setter for balance
+            players[toPlayer].setBalance(players[toPlayer].getBalance() + moneyOffer); 
+            players[turn].setBalance(players[turn].getBalance() + moneyRequest); 
+            players[toPlayer].setBalance(players[toPlayer].getBalance() - moneyRequest); 
 
             cout << "Trade completed successfully!\n";
             cout << players[turn].getName() << " your updated balance is " << players[toPlayer].getBalance() << "\n";
         
 		
         cout << "You traded " << properties[yourPropertyIndex] << " for $" << moneyOffer << " and received $" << moneyRequest << " in return.\n";
-            // Replace the undefined "out" with "std::cout" to fix the error.
             std::cout << "You traded " << properties[yourPropertyIndex] << " for $" << moneyOffer << " and received $" << moneyRequest << " in return.\n";
 		cout << players[toPlayer].getName() << " your updated balance is " << players[turn].getBalance() << "\n";
 	}

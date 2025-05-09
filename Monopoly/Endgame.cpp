@@ -14,9 +14,9 @@ bool checkEndGame(
     char p2Spot[],
     char p3Spot[],
     char p4Spot[],
-    vector<int>& propertyOwners, // No change
-    vector<int>& propertyPrices, // Changed from float to int
-    vector<string>& properties   // No change
+    vector<int>& propertyOwners, 
+    vector<int>& propertyPrices, 
+    vector<string>& properties   
 ) {
     for (int i = 0; i < players.size(); i++) {
         if (players[i].getBalance() >= 5000) { // Check if a player has won by reaching the balance goal

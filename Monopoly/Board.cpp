@@ -13,7 +13,7 @@ void displayBoard(char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]) {
     //Board created and each spot given its own identidying array spot for each player
 
     std::cout << "\n";
-    std::cout << "                    STRAND       CHANCE    FLEET    TRAFALGUR  LIVERP ST.  LEICESTER  COVENTRY    WATER    PICCADILLY             GO TO       " << '\n';
+    std::cout << "                    STRAND       CHANCE    FLEET    TRAFALGAR  LIVERP ST.  LEICESTER  COVENTRY    WATER    PICCADILLY             GO TO       " << '\n';
     std::cout << "  FREE              (21)           ?       ST.(23)  SQUARE(24) STATION(25) SQUARE(26) ST.(27)     WORKS(28)   (29)                JAIL        " << '\n';
     std::cout << "PARKING ________________________________________________________________________________________________________________________              " << '\n';
     std::cout << "       |    " << p1Spot[20] << "     |     " << p1Spot[21] << "    |    " << p1Spot[22] << "     |    " << p1Spot[23] << "     |    " << p1Spot[24] << "     |    " << p1Spot[25] << "     |    " << p1Spot[26] << "     |    " << p1Spot[27] << "     |    " << p1Spot[28] << "     |   " << p1Spot[29] << "      |    " << p1Spot[30] << "     |             " << '\n';
