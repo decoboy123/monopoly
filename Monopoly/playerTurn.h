@@ -1,5 +1,4 @@
-#ifndef PLAYER_TURN_H
-#define PLAYER_TURN_H
+#pragma once
 
 #include <vector>
 #include <string>
@@ -26,4 +25,3 @@ void handlePlayerTurn(
     const std::vector<int>& hotelPrices
 );
 
-#endif

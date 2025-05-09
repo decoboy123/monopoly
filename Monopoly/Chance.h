@@ -1,5 +1,4 @@
-#ifndef CHANCE_H
-#define CHANCE_H
+#pragma once 
 
 #include "Monopoly.h"
 #include "Gamestart.h"
@@ -7,4 +6,3 @@
 
 void drawChanceCard(int playerIndex, std::vector<Player>& players); // Function prototype
 
-#endif // CHANCE_H

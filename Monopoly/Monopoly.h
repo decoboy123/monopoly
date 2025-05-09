@@ -1,5 +1,4 @@
-#ifndef MONOPOLY_H
-#define MONOPOLY_H
+#pragma once
 
 #include <iostream>
 #include <cstdlib>
@@ -9,4 +8,4 @@ int main();
 
 extern int freeParkingPot;
 
-#endif 
+ 

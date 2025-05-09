@@ -1,6 +1,5 @@
 
-#ifndef MOVEPLAYER_H
-#define MOVEPLAYER_H
+#pragma once
 
 #include "Monopoly.h"
 #include "Gamestart.h"
@@ -27,4 +26,3 @@ void sendPlayerToJail(Player& player, std::vector<int>& jailTurns, int playerInd
 
 std::pair<int, int> rollDice();
 
-#endif MOVEPLAYER_H

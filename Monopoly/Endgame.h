@@ -1,5 +1,4 @@
-#ifndef ENDGAME_H
-#define ENDGAME_H
+#pragma once 
 
 #include <iostream>
 #include <vector>
@@ -20,4 +19,3 @@ bool checkEndGame(
     std::vector<std::string>& properties
 );
 
-#endif

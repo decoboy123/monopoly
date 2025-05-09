@@ -1,5 +1,4 @@
-#ifndef COMMUNITY_CHEST_H
-#define COMMUNITY_CHEST_H
+#pragma once
 
 
 #include "Monopoly.h"
@@ -8,4 +7,3 @@
 
 void drawCommunityChestCard(int playerIndex,std::vector<Player>& players); // Function prototype
 
-#endif // COMMUNITY_CHEST_H

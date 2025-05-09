@@ -1,5 +1,11 @@
 #include "Board.h"
 
+//Last updated 08/05/2025
+//This file contains the function to display the board and the function to move pieces around the board
+//This file is part of the Monopoly game project
+//Author: Declan McLevy and Scott Melville
+//Last update was to add the function to move pieces around the board
+
 
 //function to move game pieces around the board
 void displayBoard(char p1Spot[], char p2Spot[], char p3Spot[], char p4Spot[]) {

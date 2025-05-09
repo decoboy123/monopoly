@@ -4,34 +4,6 @@
 #include <vector>
 #include <string>
 
-/* 
-    refactor the player class such that:
-
-    class Player {
-
-    private: 
-        name;
-        roles;
-        position;
-        balance; 
-        inJail
-        (anything else where you need to know something about player
-    public:
-        constructor (every time you want to add a new player this is called) 
-        e.g. Player player1(name) { runnning all start up logic for player);
-        setters (adding all necessary information into the class e.g. return number from dice_roll(player1) -> currRoll();
-        gettters ()
-        rollToEscape(previous rolls, dice_roll) { if double or whatever then leave } 
-
-    };
-
-    config(struct boardConfig)
-
-    
-
-   */
-
-
 class Player {
 private:
     std::string name;
