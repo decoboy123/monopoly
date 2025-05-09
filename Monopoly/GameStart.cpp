@@ -99,14 +99,21 @@ void displayProperties(
 
 int getNumberOfPlayers() {
     int numPlayers;
-    std::cin >> numPlayers;
-    std::cout << '\n';
 
-    while (numPlayers < 2 || numPlayers > 4) {
-        std::cout << "No you didn't enter an appropriate input! Try again! Enter the number of people playing between (2-4)" << '\n';
+    while (true) {
         std::cin >> numPlayers;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        // Check if input is valid and within range
+        if (std::cin.fail() || numPlayers < 2 || numPlayers > 4) {
+            std::cout << "No you didn't enter an appropriate input! Try again! Enter the number of people playing between (2-4)" << '\n';
+
+            // Clear the error state and discard invalid input
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        }
+        else {
+            break; // Valid input, exit the loop
+        }
     }
 
     return numPlayers;

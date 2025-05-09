@@ -31,9 +31,19 @@ int main() {
 
     // Option to display game rules
     char showRules;
-    cout << "Would you like to see the game rules? (y/n): ";
-    cin >> showRules;
-    if (showRules == 'y' || showRules == 'Y') {
+    do {
+        cout << "Would you like to see the game rules? (y/n): ";
+        cin >> showRules;
+
+        // Convert to lowercase for easier comparison
+        showRules = tolower(showRules);
+
+        if (showRules != 'y' && showRules != 'n') {
+            cout << "Invalid input. Please enter 'y' for yes or 'n' for no." << endl;
+        }
+    } while (showRules != 'y' && showRules != 'n');
+
+    if (showRules == 'y') {
         displayGameRules();
     }
 
