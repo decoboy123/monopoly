@@ -1,6 +1,6 @@
 #include "Chance.h"
 #include "GameStart.h"
-#include "monopoly.h"
+#include "main.h"
 #include <iostream>
 
 using namespace std;

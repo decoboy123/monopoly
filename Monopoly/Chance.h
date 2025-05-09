@@ -1,6 +1,6 @@
 #pragma once 
 
-#include "Monopoly.h"
+#include "Main.h"
 #include "Gamestart.h"
 #include <vector>
 

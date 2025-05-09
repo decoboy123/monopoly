@@ -1,6 +1,6 @@
 #include "movePlayer.h"
 #include "community_chest.h"
-#include "monopoly.h"
+#include "main.h"
 #include "Chance.h"
 #include "gamestart.h"
 #include "properties.h"

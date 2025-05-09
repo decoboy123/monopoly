@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Monopoly.cpp">
+    <ClCompile Include="Main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Board.cpp">
@@ -59,7 +59,7 @@
     <ClInclude Include="Chance.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Monopoly.h">
+    <ClInclude Include="main.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Rules.h">

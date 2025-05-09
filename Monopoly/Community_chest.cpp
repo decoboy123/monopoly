@@ -1,5 +1,5 @@
 #include "community_chest.h"
-#include "monopoly.h"
+#include "main.h"
 #include <vector>
 #include "gamestart.h"
 #include <iostream>

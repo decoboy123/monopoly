@@ -2,7 +2,7 @@
 #include <iostream>
 #include <vector>
 #include "movePlayer.h"
-#include "Monopoly.h"
+#include "main.h"
 #include "Gamestart.h"
 #include "Properties.h"
 
