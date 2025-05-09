@@ -150,8 +150,25 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
             return;
         }
 
-        cout << "Enter the index of the property you want from " << players[toPlayer].getName() << " (0-" << properties.size() - 1 << "): "; // Use the getter for name
-        cin >> theirPropertyIndex;
+        int theirPropertyIndex = -1;
+        do {
+            cout << "Enter the index of the property you want from " << players[toPlayer].getName() << " (0-" << properties.size() - 1 << "): ";
+            cin >> theirPropertyIndex;
+
+            // Validate the input
+            if (cin.fail() || theirPropertyIndex < 0 || theirPropertyIndex >= properties.size()) {
+                cout << "Invalid input. Please enter a number between 0 and " << properties.size() - 1 << ".\n";
+                cin.clear(); // Clear the error state
+                cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Discard invalid input
+            }
+            else if (propertyOwners[theirPropertyIndex] != toPlayer) {
+                cout << "The target player does not own this property. Please select a valid property.\n";
+            }
+            else {
+                break; // Valid input
+            }
+        } while (true);
+
 
         if (theirPropertyIndex < 0 || theirPropertyIndex >= properties.size() || propertyOwners[theirPropertyIndex] != toPlayer) {
             cout << "Invalid property selection or the target player does not own this property.\n";
@@ -208,7 +225,14 @@ void tradeProperties(vector<Player>& players, vector<int>& propertyOwners, const
             players[toPlayer].setBalance(players[toPlayer].getBalance() - moneyRequest); // Use the setter for balance
 
             cout << "Trade completed successfully!\n";
-        }
+            cout << players[turn].getName() << " your updated balance is " << players[toPlayer].getBalance() << "\n";
+        
+		
+        cout << "You traded " << properties[yourPropertyIndex] << " for $" << moneyOffer << " and received $" << moneyRequest << " in return.\n";
+            // Replace the undefined "out" with "std::cout" to fix the error.
+            std::cout << "You traded " << properties[yourPropertyIndex] << " for $" << moneyOffer << " and received $" << moneyRequest << " in return.\n";
+		cout << players[toPlayer].getName() << " your updated balance is " << players[turn].getBalance() << "\n";
+	}
         else {
             cout << "Trade declined.\n";
         }
